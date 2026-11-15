@@ -32,6 +32,8 @@ const excludedDirectories = new Set([
 const excludedPaths = new Set([
   path.join('.claude', 'skills', 'power-design'),
   path.join('corsi', 'images'),
+  // Third-party code copied unmodified (KaTeX, MIT): keep its own licence intact.
+  path.join('assets', 'vendor'),
 ]);
 function walk(directory, prefix = '') {
   const names = [];

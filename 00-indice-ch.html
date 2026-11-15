@@ -1,0 +1,81 @@
+<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chimica e cosmetologia — Indice del Corso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Palette = body.course-ch in theme-corsi.css */
+:root{
+  --paper:#eef0f7;--ink:#1d2135;--ink-soft:#3e4560;--ink-faint:#6a7089;
+  --accent:#3a5bb5;--course-dark:#1f2c5c;--line:rgba(61,83,148,.22);--card-bg:#fbfcff;
+  --font-display:"Fraunces",Georgia,serif;--font-body:"Space Grotesk",sans-serif;--font-mono:"Space Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font-body);}
+.page{max-width:1200px;margin:0 auto;padding:60px 60px 100px;}
+.page-header{margin-bottom:56px;padding-bottom:32px;border-bottom:2px solid var(--line);}
+.header-nav{display:flex;align-items:center;gap:24px;}
+.header-nav h1{font:900 52px/1.1 var(--font-display);flex:1;text-align:center;color:var(--course-dark);}
+.nav-chev{font:700 22px var(--font-mono);letter-spacing:-2px;color:var(--accent);text-decoration:none;flex-shrink:0;}
+.nav-chev:hover,.nav-chev:focus-visible{color:var(--course-dark);}
+.section-label{font:700 14px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border:2px solid var(--line);padding:14px 18px;background:var(--card-bg);}
+.section-label::before{content:"▶";font-size:11px;transition:transform .15s;}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line);}
+.section-group.collapsed .section-label::before{transform:rotate(90deg);}
+.section-group.collapsed .module-grid{display:none;}
+.module-grid{display:grid;gap:6px;}
+.module-card{display:grid;grid-template-columns:min-content 1fr;grid-template-areas:"num title" "num desc";align-items:center;gap:2px 24px;background:var(--card-bg);border:2px solid var(--line);padding:16px 20px;text-decoration:none;color:var(--ink);transition:border-color .15s;}
+.module-card:hover,.module-card:focus-visible{border-color:var(--accent);}
+.card-num{grid-area:num;grid-row:1/3;font:700 18px var(--font-mono);color:var(--accent);border-right:1px solid var(--line);padding-right:20px;white-space:nowrap;}
+.card-title{grid-area:title;font:700 22px var(--font-display);align-self:end;}
+.card-desc{grid-area:desc;font-size:18px;color:var(--ink-faint);line-height:1.35;align-self:start;}
+.page-footer{margin-top:60px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;}
+.footer-author{font:13px var(--font-mono);color:var(--ink-faint);letter-spacing:1px;}
+@media (max-width:700px){.page{padding:32px 16px 60px}.header-nav h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="page-header">
+    <div class="header-nav">
+      <a class="nav-chev" href="00-indice-gd.html" title="Game Design">&lt;&lt;&lt;</a>
+      <h1>Chimica e cosmetologia</h1>
+      <a class="nav-chev" href="00-indice.html" title="Educazione digitale">&gt;&gt;&gt;</a>
+    </div>
+  </header>
+
+  <div class="section-group">
+    <div class="section-label">CH01 · Struttura della materia</div>
+    <div class="module-grid">
+      <a class="module-card" href="decks/ch01-01-atomo.html">
+        <div class="card-num">CH01.01</div>
+        <div class="card-title">L'atomo</div>
+        <div class="card-desc">Protoni, neutroni ed elettroni, numero atomico e di massa, isotopi, ioni e livelli elettronici.</div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="footer-author">Francesco Antonio Binetti</div>
+  </footer>
+
+</div>
+<script>
+const label = document.querySelector('.section-label');
+const group = label?.closest('.section-group');
+if (label && group) {
+  label.setAttribute('role','button');
+  label.setAttribute('tabindex','0');
+  const toggle = () => group.classList.toggle('collapsed');
+  label.addEventListener('click', toggle);
+  label.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+}
+</script>
+</body>
+</html>

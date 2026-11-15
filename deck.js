@@ -747,6 +747,9 @@
     if (!el) return '';
     const clone = el.cloneNode(true);
     clone.querySelectorAll('br').forEach(br => br.replaceWith(' '));
+    // KaTeX formulas exist twice: keep the MathML text (arrows are characters there,
+    // SVG in the visual copy) and drop the visual copy and the TeX source annotation.
+    clone.querySelectorAll('.katex-html,.katex annotation').forEach(m => m.remove());
     return (clone.textContent || '').replace(/\s+/g, ' ').trim();
   };
   // h1/h2/.lead are excluded from the generic walk too: renderSlide() already

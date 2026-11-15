@@ -1,0 +1,194 @@
+<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'atomo · CH01.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f4ece0;--paper-2:#ece0cf;--ink:#1c1714;--ink-soft:#3a322c;--ink-faint:#6b5f54;--red:#e6533b;--teal:#163b35;--teal-2:#1f5249;--gold:#e6c14a;--gold-deep:#d98a2b;--sky:#3f7e8c;--line:#d8c9b4;--font-display:"Fraunces",Georgia,serif;--font-body:"Space Grotesk",sans-serif;--font-mono:"Space Mono",monospace;--stage-bg:#241d17;--slide-bg:var(--paper);--ease:cubic-bezier(.2,.8,.2,1);--dur:.6s;}*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:var(--stage-bg)}.deck-viewport{position:fixed;inset:0;overflow:hidden}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--slide-bg)}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;padding:96px 112px;font-family:var(--font-body);color:var(--ink);background:var(--slide-bg)}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto}.slide:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(216,201,180,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(216,201,180,.22) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}.slide>*{position:relative;z-index:1}.reveal{opacity:0;transform:translateY(22px);transition:.5s ease}.visible .reveal{opacity:1;transform:none}.title-slide{padding:0;display:grid;grid-template-columns:1.35fr 1fr}.title-left{padding:110px;display:flex;flex-direction:column;justify-content:center}.title-right{position:relative;background:var(--teal);display:grid;place-items:center;overflow:hidden}.title-right:before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--sky),var(--teal-2));right:-160px;top:-150px}.title-right>div,.title-right>svg{position:relative;z-index:2}.h-mega{font:900 116px/.88 var(--font-display);letter-spacing:-3px}.h-sec{font:900 70px/.98 var(--font-display);max-width:1500px}.lead{font-size:30px;line-height:1.42;color:var(--ink-soft);max-width:1450px;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}.card{background:#fffaf2;border-left:6px solid var(--teal);padding:24px 28px;box-shadow:0 12px 30px rgba(28,23,20,.10);min-height:130px}.card:nth-child(2n){border-color:var(--sky)}.card:nth-child(3n){border-color:var(--gold-deep)}.card b{display:block;font:800 28px/1.2 var(--font-display);margin-bottom:8px}.card p{font-size:24px;line-height:1.36;color:var(--ink-soft)}.analogy{display:inline-flex;align-items:center;gap:16px;background:var(--teal);color:var(--paper);border-radius:50px;padding:15px 26px;font-size:25px;font-weight:600;margin-top:34px}.analogy .big{font:900 31px var(--font-display);color:var(--gold)}.illu{width:470px;background:#fbf5ec;border:3px solid var(--ink);border-radius:20px;box-shadow:9px 10px rgba(28,23,20,.14);padding:34px}.illu-cap{font:20px var(--font-mono);color:var(--ink-faint);text-align:center;margin-top:15px}.agenda-item{display:flex;gap:20px;border-bottom:2px dashed var(--line);padding:14px 4px}.agenda-item .n{font:700 23px var(--font-mono);color:var(--red);min-width:52px}.agenda-item b{font-size:27px}.closing{background:var(--teal);color:var(--paper)}.closing .h-sec,.closing .lead{color:var(--paper)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:28px}.sources a{font:18px/1.35 var(--font-mono);color:var(--paper);text-underline-offset:3px}.page-num{position:absolute;right:110px;bottom:45px;font:22px var(--font-mono);color:var(--ink-faint)}.page-num b{font-size:30px;color:var(--red)}.deck-author{position:absolute;left:112px;bottom:46px;font:18px var(--font-mono);color:var(--ink-faint)}.closing .deck-author{color:var(--paper)}.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--red);z-index:20}.home-btn{position:fixed;left:18px;bottom:18px;z-index:30;color:var(--paper);background:rgba(28,23,20,.7);border-radius:99px;padding:8px 15px;text-decoration:none;font:15px var(--font-mono)}.closing-actions{margin-top:30px}.closing-actions a{display:inline-block;color:var(--ink);background:var(--gold);padding:14px 24px;border-radius:40px;text-decoration:none;font-weight:700}@media print{html,body{overflow:visible}.deck-viewport,.deck-stage{position:static;transform:none!important}.slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}}</style>
+<link rel="stylesheet" href="../theme-corsi.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<style>
+.big-number{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.big-number .value{font:900 300px/.9 var(--font-display);color:var(--accent);letter-spacing:-8px;}
+.big-number .unit{font:700 40px var(--font-display);color:var(--ink);margin-top:10px;}
+.notation{font-size:110px;text-align:center;color:var(--ink);}
+.atom-figure{display:flex;align-items:center;gap:36px;}
+.vs-field{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:3px solid var(--ink);}
+.vs-field>div{padding:36px 40px;}
+.vs-field>div+div{border-left:3px dashed var(--ink);}
+.vs-field h3{font:900 44px var(--font-display);margin-bottom:6px;}
+.vs-field .formula{font-size:64px;margin:12px 0 18px;}
+.vs-field p{font-size:24px;line-height:1.4;color:var(--ink-soft);}
+.shells{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px;align-items:end;}
+.shell{background:var(--card-bg,#fffaf2);border:3px solid var(--ink);padding:24px;}
+.shell:nth-child(1){min-height:200px}.shell:nth-child(2){min-height:250px}.shell:nth-child(3){min-height:300px}.shell:nth-child(4){min-height:350px}
+.shell b{font:700 24px var(--font-mono);color:var(--red);}
+.shell h3{font:900 34px var(--font-display);margin:10px 0;}
+.shell p{font-size:23px;line-height:1.35;color:var(--ink-soft);}
+</style>
+</head>
+<body class="course-ch">
+<div class="deck-viewport">
+<main class="deck-stage">
+<section class="slide title-slide">
+<div class="title-left">
+<h1 class="h-mega reveal">L'atomo</h1>
+<p class="lead reveal">Protoni, neutroni ed elettroni: com'è fatta la più piccola unità di un elemento chimico.</p>
+</div>
+<div class="title-right">
+<div class="illu">
+<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modello di atomo con nucleo e tre orbite di elettroni">
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#1c1714" stroke-width="4"/>
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#3f7e8c" stroke-width="4" transform="rotate(60 210 160)"/>
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#163b35" stroke-width="4" transform="rotate(-60 210 160)"/>
+<circle cx="198" cy="152" r="16" fill="#e6533b" stroke="#1c1714" stroke-width="3"/>
+<circle cx="222" cy="152" r="16" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/>
+<circle cx="210" cy="172" r="16" fill="#e6533b" stroke="#1c1714" stroke-width="3"/>
+<circle cx="390" cy="160" r="11" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/>
+<circle cx="120" cy="16" r="11" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/>
+<circle cx="120" cy="304" r="11" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/>
+</svg>
+<div class="illu-cap">nucleo · elettroni · orbite</div>
+</div>
+</div>
+<div class="page-num"></div>
+<div class="deck-author">Francesco Antonio Binetti</div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Che cos'è un atomo</h2>
+<div class="split even reveal d1">
+<div class="stack">
+<p class="body">Un <b>atomo</b> è la più piccola parte di un elemento che ne conserva le proprietà chimiche. Il suo diametro è circa \(10^{-10}\) m: in un millimetro se ne allineano circa dieci milioni.</p>
+<p class="body">Ogni atomo ha due zone: un <b>nucleo</b> centrale, piccolissimo, che contiene protoni e neutroni, e una <b>nuvola elettronica</b> esterna in cui si muovono gli elettroni.</p>
+</div>
+<div class="stack">
+<p class="body">Il nucleo misura circa \(10^{-15}\) m, centomila volte meno dell'atomo intero, ma racchiude quasi tutta la sua massa.</p>
+<p class="body">Il resto è spazio quasi vuoto: sono gli elettroni esterni a decidere come l'atomo si lega agli altri, cioè il suo comportamento chimico.</p>
+</div>
+</div>
+<div class="analogy reveal d2"><span class="big">Analogia:</span> se il nucleo fosse una biglia al centro di uno stadio, gli elettroni si muoverebbero sugli spalti.</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Le tre particelle subatomiche</h2>
+<p class="lead reveal d1">Protoni, neutroni ed elettroni si distinguono per carica, massa e posizione nell'atomo.</p>
+<table class="table reveal d2">
+<thead><tr><th>Particella</th><th>Simbolo</th><th>Carica</th><th>Massa relativa</th><th>Dove si trova</th></tr></thead>
+<tbody>
+<tr><td>Protone</td><td>\(\mathrm{p^+}\)</td><td>+1</td><td>1</td><td>Nucleo</td></tr>
+<tr><td>Neutrone</td><td>\(\mathrm{n^0}\)</td><td>0</td><td>1</td><td>Nucleo</td></tr>
+<tr><td>Elettrone</td><td>\(\mathrm{e^-}\)</td><td>−1</td><td>circa 1/1836</td><td>Intorno al nucleo</td></tr>
+</tbody>
+</table>
+<div class="note reveal d3"><div class="lbl">💡 Atomo neutro</div><p>In un atomo neutro i protoni e gli elettroni sono in numero uguale: le cariche positive e negative si annullano.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<div class="big-number">
+<div class="value reveal">1836</div>
+<div class="unit reveal d1">Un protone pesa 1836 volte più di un elettrone</div>
+<p class="body reveal d2">Il rapporto tra le due masse, misurato con grande precisione, vale circa 1836,15. Per questo nel calcolo della massa di un atomo si contano solo protoni e neutroni: il contributo degli elettroni è trascurabile.</p>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Numero atomico e numero di massa</h2>
+<div class="split reveal d1">
+<div class="illu" style="width:auto;">
+<div class="atom-figure">
+<svg viewBox="0 -14 420 400" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modello di Rutherford del carbonio-12: nucleo con 6 protoni e 6 neutroni, 6 elettroni in orbita">
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#1c1714" stroke-width="3"/>
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#3f7e8c" stroke-width="3" transform="rotate(60 210 160)"/>
+<ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#163b35" stroke-width="3" transform="rotate(-60 210 160)"/>
+<circle cx="199" cy="131" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><circle cx="221" cy="131" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="177" cy="150" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><circle cx="199" cy="150" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="221" cy="150" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><circle cx="243" cy="150" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="177" cy="169" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="199" cy="169" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><circle cx="221" cy="169" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="243" cy="169" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><circle cx="199" cy="188" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><circle cx="221" cy="188" r="11" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/>
+<circle cx="390" cy="160" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><circle cx="30" cy="160" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><circle cx="300" cy="316" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><circle cx="120" cy="4" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><circle cx="300" cy="4" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><circle cx="120" cy="316" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/>
+<circle cx="40" cy="364" r="10" fill="#e6533b" stroke="#1c1714" stroke-width="2.5"/><text x="58" y="371" font-family="Space Mono,monospace" font-size="19" fill="#1c1714">6 p⁺</text>
+<circle cx="170" cy="364" r="10" fill="#e6c14a" stroke="#1c1714" stroke-width="2.5"/><text x="188" y="371" font-family="Space Mono,monospace" font-size="19" fill="#1c1714">6 n⁰</text>
+<circle cx="300" cy="364" r="10" fill="#3f7e8c" stroke="#1c1714" stroke-width="2.5"/><text x="318" y="371" font-family="Space Mono,monospace" font-size="19" fill="#1c1714">6 e⁻</text>
+</svg>
+<div class="notation">\(\ce{^{12}_{6}C}\)</div>
+</div>
+<div class="illu-cap">carbonio-12 · A = 6 p⁺ + 6 n⁰ = 12 · Z = 6</div>
+</div>
+<div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">Z</span><div><b style="font-size:27px;">Numero atomico</b><br><span style="font-size:23px;color:var(--ink-faint);">Numero di protoni. Identifica l'elemento: ogni atomo con 6 protoni è carbonio.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">A</span><div><b style="font-size:27px;">Numero di massa</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni più neutroni. Nel carbonio-12: 6 + 6 = 12.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">N</span><div><b style="font-size:27px;">Neutroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Si ricavano per differenza: \(N = A - Z\).</span></div></div>
+</div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Gli isotopi</h2>
+<p class="lead reveal d1">Atomi dello stesso elemento possono avere un numero diverso di neutroni: sono isotopi.</p>
+<div class="vs-field reveal d2">
+<div>
+<h3>Carbonio-12</h3>
+<div class="formula">\(\ce{^{12}_{6}C}\)</div>
+<p>6 protoni, 6 neutroni. È stabile e costituisce circa il 99% del carbonio presente in natura.</p>
+</div>
+<div>
+<h3>Carbonio-14</h3>
+<div class="formula">\(\ce{^{14}_{6}C}\)</div>
+<p>6 protoni, 8 neutroni. È radioattivo: metà dei suoi atomi decade in circa 5730 anni, e per questo serve a datare i reperti organici.</p>
+</div>
+</div>
+<div class="analogy reveal d3"><span class="big">Regola:</span> stessi protoni, stesso elemento; cambiano solo i neutroni e quindi la massa.</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Gli ioni</h2>
+<p class="lead reveal d1">Quando un atomo perde o acquista elettroni, le cariche non sono più in equilibrio e diventa uno ione.</p>
+<div class="reveal d2">
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➕</span><div><b style="font-size:27px;">Catione: perde elettroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Il sodio cede il suo elettrone più esterno e resta con una carica positiva: \(\ce{Na -> Na+ + e-}\)</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➖</span><div><b style="font-size:27px;">Anione: acquista elettroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Il cloro accoglie un elettrone e assume una carica negativa: \(\ce{Cl + e- -> Cl-}\)</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><div><b style="font-size:27px;">Il nucleo non cambia</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni e neutroni restano gli stessi: lo ione è ancora lo stesso elemento, con una carica in più o in meno.</span></div></div>
+</div>
+<div class="note reveal d3"><div class="lbl">💡 Nella vita quotidiana</div><p>Il sale da cucina è formato da ioni \(\ce{Na+}\) e \(\ce{Cl-}\) che si attraggono perché hanno cariche opposte.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Gli elettroni si dispongono a livelli</h2>
+<p class="lead reveal d1">Nel modello di Bohr gli elettroni occupano livelli di energia via via più lontani dal nucleo; ogni livello n ne contiene al massimo \(2n^2\).</p>
+<div class="shells reveal d2">
+<div class="shell"><b>n = 1 · K</b><h3>2 elettroni</h3><p>Il livello più vicino al nucleo, riempito per primo.</p></div>
+<div class="shell"><b>n = 2 · L</b><h3>8 elettroni</h3><p>Si riempie dopo il primo. Il neon (Z = 10) li completa entrambi.</p></div>
+<div class="shell"><b>n = 3 · M</b><h3>fino a 18</h3><p>Il sodio (Z = 11) ha la disposizione 2 · 8 · 1.</p></div>
+<div class="shell"><b>Esterno</b><h3>Valenza</h3><p>Gli elettroni dell'ultimo livello decidono come l'atomo forma legami.</p></div>
+</div>
+<div class="note reveal d3"><div class="lbl">⚠️ Semplificazione</div><p>Il modello moderno descrive gli elettroni con orbitali, regioni in cui è probabile trovarli; i livelli di Bohr restano utili per contare gli elettroni di valenza.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide closing">
+<div class="closing-inner">
+<h2 class="h-mega reveal">Tutto parte dal nucleo.</h2>
+<p class="lead reveal d1">I protoni identificano l'elemento, i neutroni ne fissano la massa e gli elettroni esterni ne decidono il comportamento chimico.</p>
+<div class="closing-actions reveal d2">
+<a class="chip closing-primary" href="../00-indice-ch.html">Torna all’indice</a>
+</div>
+</div>
+<div class="page-num"></div>
+</section>
+</main>
+</div>
+<div class="progress"></div>
+<a class="home-btn" href="../00-indice-ch.html">↩ Indice</a>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script src="../deck.js"></script>
+</body>
+</html>

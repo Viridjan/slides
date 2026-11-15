@@ -130,6 +130,17 @@ body.course-ms{
   --slide-bg:var(--paper);--line:rgba(58,116,138,.22);--accent:var(--sky);--accent-2:#c2762b;--course-dark:#1d4553;
 }
 
+/* Chimica e cosmetologia */
+body.course-ch{
+  --paper:#eef0f7;--paper-2:#dde1ee;--ink:#1d2135;--ink-soft:#3e4560;--ink-faint:#6a7089;
+  --red:#c4553f;--teal:#2c3f78;--teal-2:#3d5394;--gold:#e0c25f;--gold-deep:#b0702a;--sky:#2f7f8f;
+  --slide-bg:var(--paper);--line:rgba(61,83,148,.22);--accent:#3a5bb5;--accent-2:var(--gold-deep);--course-dark:#1f2c5c;
+}
+
+/* Formule KaTeX (solo deck di Chimica): stessa scala del testo che le contiene. */
+.katex{font-size:1.05em;}
+.katex-display{margin:.4em 0;}
+
 /* Deck interaction policy: inline editing controls are disabled globally. */
 .edit-hotzone,.edit-toggle,.edit-hint{display:none!important;pointer-events:none!important;}
 

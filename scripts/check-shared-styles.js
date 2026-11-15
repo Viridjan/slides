@@ -18,6 +18,7 @@ const knownCourseClasses = new Set([
   'course-mb',
   'course-gd',
   'course-ms',
+  'course-ch',
 ]);
 const controlledCodeProperties = /(?:font-size|line-height|padding|background|color|white-space)\s*:/i;
 const failures = [];
