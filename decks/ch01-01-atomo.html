@@ -12,9 +12,6 @@
 <link rel="stylesheet" href="../theme-corsi.css">
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
 <style>
-.big-number{display:flex;flex-direction:column;justify-content:center;height:100%;}
-.big-number .value{font:900 300px/.9 var(--font-display);color:var(--accent);letter-spacing:-8px;}
-.big-number .unit{font:700 40px var(--font-display);color:var(--ink);margin-top:10px;}
 .notation{font-size:110px;text-align:center;color:var(--ink);}
 .atom-figure{display:flex;align-items:center;gap:36px;}
 .vs-field{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:3px solid var(--ink);}
@@ -105,15 +102,6 @@
 </section>
 
 <section class="slide">
-<div class="big-number">
-<div class="value reveal">1836</div>
-<div class="unit reveal d1">La massa di un protone è circa 1836 volte quella di un elettrone</div>
-<p class="body reveal d2">Il rapporto tra le due masse, misurato con grande precisione, vale circa 1836,15. Per questo il numero di massa (protoni più neutroni) approssima la massa dell’atomo in unità di massa atomica: il contributo degli elettroni è trascurabile.</p>
-</div>
-<div class="page-num"></div>
-</section>
-
-<section class="slide">
 <h2 class="h-sec reveal">Numero atomico e numero di massa</h2>
 <div class="split reveal d1">
 <div class="illu" style="width:auto;">
@@ -134,7 +122,7 @@
 </div>
 <div>
 <div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">Z</span><div><b style="font-size:27px;">Numero atomico</b><br><span style="font-size:23px;color:var(--ink-faint);">Numero di protoni, scritto in basso a sinistra del simbolo. Ogni atomo con 6 protoni è carbonio.</span></div></div>
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">A</span><div><b style="font-size:27px;">Numero di massa</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni più neutroni, scritto in alto a sinistra del simbolo. Nel carbonio-12: 6 + 6 = 12.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">A</span><div><b style="font-size:27px;">Numero di massa</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni più neutroni, scritto in alto a sinistra del simbolo. Nel carbonio-12: 6 + 6 = 12. La massa degli elettroni è trascurabile: per questo A approssima la massa dell’atomo in unità di massa atomica.</span></div></div>
 <div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">N</span><div><b style="font-size:27px;">Neutroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Si ricavano per differenza: \(N = A - Z\).</span></div></div>
 </div>
 </div>
@@ -162,11 +150,11 @@
 
 <section class="slide">
 <h2 class="h-sec reveal">Gli ioni</h2>
-<p class="lead reveal d1">Quando un atomo perde o acquista elettroni, le cariche non sono più in equilibrio e diventa uno ione.</p>
+<p class="lead reveal d1">Uno ione è un atomo, o un gruppo di atomi legati tra loro, con una carica elettrica: il numero totale di elettroni è diverso da quello dei protoni.</p>
 <div class="reveal d2">
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➕</span><div><b style="font-size:27px;">Catione: perde elettroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Il sodio cede il suo elettrone più esterno e resta con una carica positiva: \(\ce{Na -> Na+ + e-}\)</span></div></div>
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➖</span><div><b style="font-size:27px;">Anione: acquista elettroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Il cloro accoglie un elettrone e assume una carica negativa: \(\ce{Cl + e- -> Cl-}\)</span></div></div>
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><div><b style="font-size:27px;">Il nucleo non cambia</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni e neutroni restano gli stessi: lo ione è ancora lo stesso elemento, con una carica in più o in meno.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➕</span><div><b style="font-size:27px;">Catione: ione positivo</b><br><span style="font-size:23px;color:var(--ink-faint);">Ha meno elettroni che protoni. Il sodio diventa un catione cedendo il suo elettrone più esterno: \(\ce{Na -> Na+ + e-}\)</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">➖</span><div><b style="font-size:27px;">Anione: ione negativo</b><br><span style="font-size:23px;color:var(--ink-faint);">Ha più elettroni che protoni. Il cloro diventa un anione acquistando un elettrone: \(\ce{Cl + e- -> Cl-}\). Anche il gruppo \(\ce{OH-}\) è un anione.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><div><b style="font-size:27px;">Il nucleo non cambia</b><br><span style="font-size:23px;color:var(--ink-faint);">Quando un atomo perde o acquista elettroni, protoni e neutroni restano gli stessi: l’elemento non cambia. La carica dipende da quanti elettroni perde o acquista.</span></div></div>
 </div>
 <div class="note reveal d3"><div class="lbl">💡 Nella vita quotidiana</div><p>Il sale da cucina è formato da ioni \(\ce{Na+}\) e \(\ce{Cl-}\) che si attraggono perché hanno cariche opposte.</p></div>
 <div class="page-num"></div>
