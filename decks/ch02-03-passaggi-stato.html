@@ -1,0 +1,142 @@
+<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I passaggi di stato · CH02.03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f4ece0;--paper-2:#ece0cf;--ink:#1c1714;--ink-soft:#3a322c;--ink-faint:#6b5f54;--red:#e6533b;--teal:#163b35;--teal-2:#1f5249;--gold:#e6c14a;--gold-deep:#d98a2b;--sky:#3f7e8c;--line:#d8c9b4;--font-display:"Fraunces",Georgia,serif;--font-body:"Space Grotesk",sans-serif;--font-mono:"Space Mono",monospace;--stage-bg:#241d17;--slide-bg:var(--paper);--ease:cubic-bezier(.2,.8,.2,1);--dur:.6s;}*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:var(--stage-bg)}.deck-viewport{position:fixed;inset:0;overflow:hidden}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--slide-bg)}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;padding:96px 112px;font-family:var(--font-body);color:var(--ink);background:var(--slide-bg)}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto}.slide:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(216,201,180,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(216,201,180,.22) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}.slide>*{position:relative;z-index:1}.reveal{opacity:0;transform:translateY(22px);transition:.5s ease}.visible .reveal{opacity:1;transform:none}.title-slide{padding:0;display:grid;grid-template-columns:1.35fr 1fr}.title-left{padding:110px;display:flex;flex-direction:column;justify-content:center}.title-right{position:relative;background:var(--teal);display:grid;place-items:center;overflow:hidden}.title-right:before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--sky),var(--teal-2));right:-160px;top:-150px}.title-right>div,.title-right>svg{position:relative;z-index:2}.h-mega{font:900 116px/.88 var(--font-display);letter-spacing:-3px}.h-sec{font:900 70px/.98 var(--font-display);max-width:1500px}.lead{font-size:30px;line-height:1.42;color:var(--ink-soft);max-width:1450px;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}.card{background:#fffaf2;border-left:6px solid var(--teal);padding:24px 28px;box-shadow:0 12px 30px rgba(28,23,20,.10);min-height:130px}.card:nth-child(2n){border-color:var(--sky)}.card:nth-child(3n){border-color:var(--gold-deep)}.card b{display:block;font:800 28px/1.2 var(--font-display);margin-bottom:8px}.card p{font-size:24px;line-height:1.36;color:var(--ink-soft)}.analogy{display:inline-flex;align-items:center;gap:16px;background:var(--teal);color:var(--paper);border-radius:50px;padding:15px 26px;font-size:25px;font-weight:600;margin-top:34px}.analogy .big{font:900 31px var(--font-display);color:var(--gold)}.illu{width:470px;background:#fbf5ec;border:3px solid var(--ink);border-radius:20px;box-shadow:9px 10px rgba(28,23,20,.14);padding:34px}.illu-cap{font:20px var(--font-mono);color:var(--ink-faint);text-align:center;margin-top:15px}.agenda-item{display:flex;gap:20px;border-bottom:2px dashed var(--line);padding:14px 4px}.agenda-item .n{font:700 23px var(--font-mono);color:var(--red);min-width:52px}.agenda-item b{font-size:27px}.closing{background:var(--teal);color:var(--paper)}.closing .h-sec,.closing .lead{color:var(--paper)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:28px}.sources a{font:18px/1.35 var(--font-mono);color:var(--paper);text-underline-offset:3px}.page-num{position:absolute;right:110px;bottom:45px;font:22px var(--font-mono);color:var(--ink-faint)}.page-num b{font-size:30px;color:var(--red)}.deck-author{position:absolute;left:112px;bottom:46px;font:18px var(--font-mono);color:var(--ink-faint)}.closing .deck-author{color:var(--paper)}.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--red);z-index:20}.home-btn{position:fixed;left:18px;bottom:18px;z-index:30;color:var(--paper);background:rgba(28,23,20,.7);border-radius:99px;padding:8px 15px;text-decoration:none;font:15px var(--font-mono)}.closing-actions{margin-top:30px}.closing-actions a{display:inline-block;color:var(--ink);background:var(--gold);padding:14px 24px;border-radius:40px;text-decoration:none;font-weight:700}@media print{html,body{overflow:visible}.deck-viewport,.deck-stage{position:static;transform:none!important}.slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}}</style>
+<link rel="stylesheet" href="../theme-corsi.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<style>
+.big-number{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.big-number .value{font:900 300px/.9 var(--font-display);color:var(--accent);letter-spacing:-8px;}
+.big-number .unit{font:700 40px var(--font-display);color:var(--ink);margin-top:10px;}
+.notation{font-size:110px;text-align:center;color:var(--ink);}
+.atom-figure{display:flex;align-items:center;gap:36px;}
+.vs-field{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:3px solid var(--ink);}
+.vs-field>div{padding:36px 40px;}
+.vs-field>div+div{border-left:3px dashed var(--ink);}
+.vs-field h3{font:900 44px var(--font-display);margin-bottom:6px;}
+.vs-field .formula{font-size:64px;margin:12px 0 18px;}
+.vs-field p{font-size:24px;line-height:1.4;color:var(--ink-soft);}
+.shells{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px;align-items:end;}
+.shell{background:var(--card-bg,#fffaf2);border:3px solid var(--ink);padding:24px;}
+.shell:nth-child(1){min-height:200px}.shell:nth-child(2){min-height:250px}.shell:nth-child(3){min-height:300px}.shell:nth-child(4){min-height:350px}
+.shell b{font:700 24px var(--font-mono);color:var(--red);}
+.shell h3{font:900 34px var(--font-display);margin:10px 0;}
+.shell p{font-size:23px;line-height:1.35;color:var(--ink-soft);}
+</style>
+</head>
+<body class="course-ch">
+<div class="deck-viewport">
+<main class="deck-stage">
+<section class="slide title-slide">
+<div class="title-left">
+<h1 class="h-mega reveal">I passaggi di stato</h1>
+<p class="lead reveal">Che cosa accade alle particelle quando una sostanza cambia stato di aggregazione.</p>
+</div>
+<div class="title-right">
+<div class="illu">
+<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ghiaccio, goccia di acqua e vapore"><rect x="60" y="150" width="110" height="110" rx="10" fill="#a9cfd6" stroke="#1c1714" stroke-width="3"/><path d="M260 110 C260 110 200 200 200 230 A60 60 0 0 0 320 230 C320 200 260 110 260 110 Z" fill="#3f7e8c" stroke="#1c1714" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M350 120 q20 -25 0 -50 q-20 -25 0 -50" fill="none" stroke="#1c1714" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M385 120 q20 -25 0 -50 q-20 -25 0 -50" fill="none" stroke="#1c1714" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="illu-cap">stessa sostanza · stati diversi</div>
+</div>
+</div>
+<div class="page-num"></div>
+<div class="deck-author">Francesco Antonio Binetti</div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Cambia lo stato, non la sostanza</h2>
+<div class="split" style="height:auto;">
+<div class="stack"><div class="illu reveal d2" style="width:auto;"><svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema dei passaggi tra solido, liquido e aeriforme"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c1714"/></marker></defs><rect x="20" y="230" width="170" height="70" rx="12" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/><text x="105" y="273" text-anchor="middle" font-family="Space Mono,monospace" font-size="24" font-weight="700" fill="#f4ece0">SOLIDO</text><rect x="510" y="230" width="170" height="70" rx="12" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/><text x="595" y="273" text-anchor="middle" font-family="Space Mono,monospace" font-size="24" font-weight="700" fill="#1c1714">LIQUIDO</text><rect x="260" y="20" width="180" height="70" rx="12" fill="#e6533b" stroke="#1c1714" stroke-width="3"/><text x="350" y="63" text-anchor="middle" font-family="Space Mono,monospace" font-size="24" font-weight="700" fill="#f4ece0">AERIFORME</text><line x1="195" y1="250" x2="503" y2="250" stroke="#e6533b" stroke-width="5" marker-end="url(#m)"/><text x="350" y="240" text-anchor="middle" font-family="Space Mono,monospace" font-size="19" font-weight="700" fill="#1c1714">fusione</text><line x1="505" y1="282" x2="197" y2="282" stroke="#3f7e8c" stroke-width="5" marker-end="url(#m)"/><text x="350" y="308" text-anchor="middle" font-family="Space Mono,monospace" font-size="19" font-weight="700" fill="#1c1714">solidificazione</text><line x1="570" y1="227" x2="435" y2="95" stroke="#e6533b" stroke-width="5" marker-end="url(#m)"/><text x="445" y="185" text-anchor="middle" font-family="Space Mono,monospace" font-size="17" font-weight="700" fill="#1c1714">vaporizzazione</text><line x1="448" y1="70" x2="630" y2="226" stroke="#3f7e8c" stroke-width="5" marker-end="url(#m)"/><text x="625" y="120" text-anchor="middle" font-family="Space Mono,monospace" font-size="19" font-weight="700" fill="#1c1714">liquefazione</text><line x1="130" y1="227" x2="268" y2="95" stroke="#e6533b" stroke-width="5" marker-end="url(#m)"/><text x="265" y="170" text-anchor="middle" font-family="Space Mono,monospace" font-size="17" font-weight="700" fill="#1c1714">sublimazione</text><line x1="252" y1="70" x2="70" y2="226" stroke="#3f7e8c" stroke-width="5" marker-end="url(#m)"/><text x="80" y="120" text-anchor="middle" font-family="Space Mono,monospace" font-size="19" font-weight="700" fill="#1c1714">brinamento</text></svg><div class="illu-cap">frecce rosse: assorbe calore · frecce azzurre: cede calore</div></div></div>
+<div class="stack"><div class="stack reveal d1"><p class="body">Una sostanza può passare da uno stato di aggregazione all’altro scambiando <b>energia</b> con l’ambiente.</p><p class="body">È una <b>trasformazione fisica</b>: la composizione non cambia. Ghiaccio, acqua liquida e vapore acqueo sono tutti acqua.</p><p class="body">Cambia il modo in cui le molecole sono unite tra loro. Nel vapore sono quasi del tutto libere.</p></div></div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La fusione: da solido a liquido</h2>
+<p class="lead reveal d1">Consideriamo un solido cristallino puro, a pressione costante: riceve calore e le sue particelle assorbono energia.</p>
+<div class="shells reveal d2" style="grid-template-columns:repeat(4,1fr);">
+<div class="shell"><b>1</b><h3>Oscillazione</h3><p>Le particelle del reticolo cristallino oscillano sempre di più intorno alla loro posizione di equilibrio.</p></div>
+<div class="shell"><b>2</b><h3>Fusione</h3><p>Alla temperatura di fusione l’agitazione termica comincia a rompere il reticolo.</p></div>
+<div class="shell"><b>3</b><h3>Temperatura costante</h3><p>Durante la fusione il calore serve a rompere il reticolo, non ad aumentare la temperatura.</p></div>
+<div class="shell"><b>4</b><h3>Tutto liquido</h3><p>Solo quando il solido è tutto fuso il calore fa di nuovo salire la temperatura.</p></div>
+</div>
+<div class="note reveal d3"><div class="lbl">Volume</div><p>Di solito con la fusione il volume aumenta. L’acqua è una delle eccezioni: il ghiaccio occupa più volume dell’acqua liquida da cui si forma.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La vaporizzazione: ebollizione ed evaporazione</h2>
+<p class="lead reveal d1">È il passaggio da liquido ad aeriforme e può avvenire in due modi.</p>
+<table class="table reveal d2">
+<thead><tr><th></th><th>Ebollizione</th><th>Evaporazione</th></tr></thead>
+<tbody>
+<tr><td>Temperatura</td><td>Fissa per ogni sostanza pura, a una data pressione; resta costante durante il passaggio</td><td>Avviene a qualsiasi temperatura in cui la sostanza è liquida</td></tr>
+<tr><td>Dove</td><td>In tutto il liquido</td><td>Solo in superficie</td></tr>
+<tr><td>Velocità</td><td>In genere più rapida; dipende dalla potenza del riscaldamento</td><td>In genere più lenta; aumenta con la temperatura del liquido e dell’ambiente e con la superficie esposta. Dipende anche da umidità e ventilazione.</td></tr>
+<tr><td>Particelle</td><td>Con il calore cresce l’agitazione termica, che vince le attrazioni: le molecole si separano e diventano vapore. Quando la pressione di vapore eguaglia quella esterna, si possono formare bolle nel liquido.</td><td>Le molecole della superficie si staccano poco alla volta dalle vicine e si mescolano all’aria</td></tr>
+</tbody>
+</table>
+<div class="note reveal d3"><div class="lbl">Differenza principale</div><p>Entrambe sono passaggi di stato, ma solo l’ebollizione ne ha tutte le caratteristiche viste qui: per una sostanza pura, a pressione costante, la temperatura è fissa e non cambia per tutta la durata.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La liquefazione: da aeriforme a liquido</h2>
+<div class="reveal d2">
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">❄️</span><div><b style="font-size:27px;">Raffreddare</b><br><span style="font-size:23px;color:var(--ink-faint);">Se la pressione non cambia, una sostanza pura allo stato gassoso va raffreddata fino alla temperatura di liquefazione.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">💧</span><div><b style="font-size:27px;">Formare goccioline</b><br><span style="font-size:23px;color:var(--ink-faint);">Il gas comincia a condensare: le molecole si uniscono grazie alle attrazioni reciproche.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🌡️</span><div><b style="font-size:27px;">Temperatura costante</b><br><span style="font-size:23px;color:var(--ink-faint);">Se si continua a raffreddare, sempre più gas diventa liquido, ma la temperatura non cambia.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">⬇️</span><div><b style="font-size:27px;">Tutto liquido</b><br><span style="font-size:23px;color:var(--ink-faint);">Solo quando tutto il gas è liquido, sottrarre altro calore abbassa la temperatura.</span></div></div>
+</div>
+<div class="note reveal d3"><div class="lbl">Perché la temperatura resta costante</div><p>Il calore sottratto è compensato dal calore latente, liberato quando le attrazioni uniscono le molecole nel liquido: a pressione costante la temperatura resta quella di equilibrio tra liquido e vapore.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La solidificazione: da liquido a solido</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="stack reveal d1"><p class="body">In una sostanza pura cristallina, a pressione costante, si ottiene <b>sottraendo calore</b>. Alla temperatura di solidificazione il liquido comincia a diventare solido e la temperatura non si abbassa più finché il passaggio non è completo.</p><p class="body">Le molecole si dispongono via via nella struttura ordinata tipica dei solidi cristallini.</p></div></div>
+<div class="stack"><div class="note reveal d3"><div class="lbl">Calore latente</div><p>La formazione del reticolo cristallino libera calore, che compensa quello sottratto con il raffreddamento.</p></div></div>
+</div>
+<div class="analogy reveal d3"><span class="big">Regola:</span> <span>per una sostanza pura, a pressione costante, il calore cambia lo stato e non la temperatura.</span></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La sublimazione: da solido a vapore</h2>
+<div class="vs-field reveal d2">
+<div><h3>Ghiaccio</h3><p>Può passare direttamente a vapore in aria secca sotto 0 °C. Per esempio, i cubetti lasciati a lungo in congelatore possono rimpicciolirsi senza fondere. Anche il “fumo” intorno al ghiaccio viene spesso associato alla sublimazione, ma il vapore acqueo è invisibile: si vedono soprattutto goccioline formate dall’umidità dell’aria raffreddata.</p></div>
+<div><h3>Naftalina</h3><p>Una pallina lasciata all’aria passa lentamente dallo stato solido a quello gassoso. Dopo alcuni giorni è più piccola; col tempo continua a ridursi fino a scomparire.</p></div>
+</div>
+<div class="note reveal d3"><div class="lbl">⚠️ Sicurezza</div><p>I vapori di naftalina sono nocivi: l’esempio non va riprodotto in classe.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide closing">
+<div class="closing-inner">
+<h2 class="h-mega reveal">L’energia cambia lo stato.</h2>
+<p class="lead reveal d1">Nei passaggi di stato cambia il modo in cui le particelle sono unite, non la composizione della sostanza.</p>
+<div class="closing-actions reveal d2">
+<a class="chip closing-primary" href="ch02-04-acidi-basi-ph.html">Prossimo → CH02.04 · Acidi, basi e pH</a>
+</div>
+</div>
+<div class="page-num"></div>
+</section>
+</main>
+</div>
+<div class="progress"></div>
+<a class="home-btn" href="../00-indice-ch.html">↩ Indice</a>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script src="../deck.js"></script>
+</body>
+</html>

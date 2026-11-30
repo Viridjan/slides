@@ -41,7 +41,7 @@
 </div>
 <div class="title-right">
 <div class="illu">
-<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modello di atomo con nucleo e tre orbite di elettroni">
+<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rappresentazione stilizzata di un atomo con nucleo ed elettroni">
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#1c1714" stroke-width="4"/>
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#3f7e8c" stroke-width="4" transform="rotate(60 210 160)"/>
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#163b35" stroke-width="4" transform="rotate(-60 210 160)"/>
@@ -52,7 +52,7 @@
 <circle cx="120" cy="16" r="11" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/>
 <circle cx="120" cy="304" r="11" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/>
 </svg>
-<div class="illu-cap">nucleo · elettroni · orbite</div>
+<div class="illu-cap">nucleo · nuvola elettronica</div>
 </div>
 </div>
 <div class="page-num"></div>
@@ -60,18 +60,32 @@
 </section>
 
 <section class="slide">
+<h2 class="h-sec reveal">La chimica studia la materia</h2>
+<div class="vs-field reveal d2">
+<div><h3>Chimica</h3><p>È la scienza che studia la struttura della materia e le trasformazioni che possono avvenire al suo interno.</p></div>
+<div><h3>Materia</h3><p>È tutto ciò che ha massa e occupa spazio.</p></div>
+</div>
+<div class="reveal d2">
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🧪</span><div><b style="font-size:27px;">Sostanza</b><br><span style="font-size:23px;color:var(--ink-faint);">È un tipo di materia con proprietà specifiche e composizione nota, uguale in ogni punto. Esempi: acqua, ferro e zucchero.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🧱</span><div><b style="font-size:27px;">Materiali comuni</b><br><span style="font-size:23px;color:var(--ink-faint);">Anche vetro e gesso sono esempi di materia. Il vetro è in genere un materiale con più componenti; il gesso può contenere impurità.</span></div></div>
+</div>
+<div class="note reveal d3"><div class="lbl">Perché partire dalla struttura</div><p>Per capire le trasformazioni bisogna sapere com’è fatta la materia: è formata da piccole unità, uguali o diverse tra loro, chiamate <b>atomi</b>.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
 <h2 class="h-sec reveal">Che cos'è un atomo</h2>
 <div class="split even reveal d1">
 <div class="stack">
 <p class="body">Un <b>atomo</b> è la più piccola parte di un elemento che ne conserva le proprietà chimiche. Il suo diametro è circa \(10^{-10}\) m: in un millimetro se ne allineano circa dieci milioni.</p>
-<p class="body">Ogni atomo ha due zone: un <b>nucleo</b> centrale, piccolissimo, che contiene protoni e neutroni, e una <b>nuvola elettronica</b> esterna in cui si muovono gli elettroni.</p>
+<p class="body">Ogni atomo ha due zone: un <b>nucleo</b> centrale, piccolissimo, che ha carica positiva e contiene protoni e, salvo nell’idrogeno-1, neutroni, e una <b>nuvola elettronica</b> esterna in cui si muovono gli elettroni.</p>
 </div>
 <div class="stack">
-<p class="body">Il nucleo misura circa \(10^{-15}\) m, centomila volte meno dell'atomo intero, ma racchiude quasi tutta la sua massa.</p>
+<p class="body">Il nucleo misura circa \(10^{-15}\)–\(10^{-14}\) m, da diecimila a centomila volte meno dell'atomo intero, ma racchiude quasi tutta la sua massa.</p>
 <p class="body">Il resto è spazio quasi vuoto: sono gli elettroni esterni a decidere come l'atomo si lega agli altri, cioè il suo comportamento chimico.</p>
 </div>
 </div>
-<div class="analogy reveal d2"><span class="big">Analogia:</span> se il nucleo fosse una biglia al centro di uno stadio, gli elettroni si muoverebbero sugli spalti.</div>
+<div class="analogy reveal d2"><span class="big">Analogia:</span> se il nucleo fosse una biglia al centro di uno stadio, la nuvola elettronica si estenderebbe fino agli spalti.</div>
 <div class="page-num"></div>
 </section>
 
@@ -82,7 +96,7 @@
 <thead><tr><th>Particella</th><th>Simbolo</th><th>Carica</th><th>Massa relativa</th><th>Dove si trova</th></tr></thead>
 <tbody>
 <tr><td>Protone</td><td>\(\mathrm{p^+}\)</td><td>+1</td><td>1</td><td>Nucleo</td></tr>
-<tr><td>Neutrone</td><td>\(\mathrm{n^0}\)</td><td>0</td><td>1</td><td>Nucleo</td></tr>
+<tr><td>Neutrone</td><td>\(\mathrm{n^0}\)</td><td>0</td><td>circa 1</td><td>Nucleo</td></tr>
 <tr><td>Elettrone</td><td>\(\mathrm{e^-}\)</td><td>−1</td><td>circa 1/1836</td><td>Intorno al nucleo</td></tr>
 </tbody>
 </table>
@@ -93,8 +107,8 @@
 <section class="slide">
 <div class="big-number">
 <div class="value reveal">1836</div>
-<div class="unit reveal d1">Un protone pesa 1836 volte più di un elettrone</div>
-<p class="body reveal d2">Il rapporto tra le due masse, misurato con grande precisione, vale circa 1836,15. Per questo nel calcolo della massa di un atomo si contano solo protoni e neutroni: il contributo degli elettroni è trascurabile.</p>
+<div class="unit reveal d1">La massa di un protone è circa 1836 volte quella di un elettrone</div>
+<p class="body reveal d2">Il rapporto tra le due masse, misurato con grande precisione, vale circa 1836,15. Per questo il numero di massa (protoni più neutroni) approssima la massa dell’atomo in unità di massa atomica: il contributo degli elettroni è trascurabile.</p>
 </div>
 <div class="page-num"></div>
 </section>
@@ -104,7 +118,7 @@
 <div class="split reveal d1">
 <div class="illu" style="width:auto;">
 <div class="atom-figure">
-<svg viewBox="0 -14 420 400" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modello di Rutherford del carbonio-12: nucleo con 6 protoni e 6 neutroni, 6 elettroni in orbita">
+<svg viewBox="0 -14 420 400" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema del carbonio-12: 6 protoni e 6 neutroni nel nucleo, 6 elettroni intorno">
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#1c1714" stroke-width="3"/>
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#3f7e8c" stroke-width="3" transform="rotate(60 210 160)"/>
 <ellipse cx="210" cy="160" rx="180" ry="62" fill="none" stroke="#163b35" stroke-width="3" transform="rotate(-60 210 160)"/>
@@ -119,8 +133,8 @@
 <div class="illu-cap">carbonio-12 · A = 6 p⁺ + 6 n⁰ = 12 · Z = 6</div>
 </div>
 <div>
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">Z</span><div><b style="font-size:27px;">Numero atomico</b><br><span style="font-size:23px;color:var(--ink-faint);">Numero di protoni. Identifica l'elemento: ogni atomo con 6 protoni è carbonio.</span></div></div>
-<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">A</span><div><b style="font-size:27px;">Numero di massa</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni più neutroni. Nel carbonio-12: 6 + 6 = 12.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">Z</span><div><b style="font-size:27px;">Numero atomico</b><br><span style="font-size:23px;color:var(--ink-faint);">Numero di protoni, scritto in basso a sinistra del simbolo. Ogni atomo con 6 protoni è carbonio.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">A</span><div><b style="font-size:27px;">Numero di massa</b><br><span style="font-size:23px;color:var(--ink-faint);">Protoni più neutroni, scritto in alto a sinistra del simbolo. Nel carbonio-12: 6 + 6 = 12.</span></div></div>
 <div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">N</span><div><b style="font-size:27px;">Neutroni</b><br><span style="font-size:23px;color:var(--ink-faint);">Si ricavano per differenza: \(N = A - Z\).</span></div></div>
 </div>
 </div>
@@ -129,7 +143,7 @@
 
 <section class="slide">
 <h2 class="h-sec reveal">Gli isotopi</h2>
-<p class="lead reveal d1">Atomi dello stesso elemento possono avere un numero diverso di neutroni: sono isotopi.</p>
+<p class="lead reveal d1">Gli isotopi di un elemento hanno lo stesso numero atomico, ma un diverso numero di massa perché cambia il numero di neutroni.</p>
 <div class="vs-field reveal d2">
 <div>
 <h3>Carbonio-12</h3>
@@ -160,23 +174,32 @@
 
 <section class="slide">
 <h2 class="h-sec reveal">Gli elettroni si dispongono a livelli</h2>
-<p class="lead reveal d1">Nel modello di Bohr gli elettroni occupano livelli di energia via via più lontani dal nucleo; ogni livello n ne contiene al massimo \(2n^2\).</p>
+<p class="lead reveal d1">Nel modello a gusci gli elettroni si raggruppano per numero quantico principale. Ogni guscio n può contenerne al massimo \(2n^2\).</p>
 <div class="shells reveal d2">
 <div class="shell"><b>n = 1 · K</b><h3>2 elettroni</h3><p>Il livello più vicino al nucleo, riempito per primo.</p></div>
 <div class="shell"><b>n = 2 · L</b><h3>8 elettroni</h3><p>Si riempie dopo il primo. Il neon (Z = 10) li completa entrambi.</p></div>
 <div class="shell"><b>n = 3 · M</b><h3>fino a 18</h3><p>Il sodio (Z = 11) ha la disposizione 2 · 8 · 1.</p></div>
 <div class="shell"><b>Esterno</b><h3>Valenza</h3><p>Gli elettroni dell'ultimo livello decidono come l'atomo forma legami.</p></div>
 </div>
-<div class="note reveal d3"><div class="lbl">⚠️ Semplificazione</div><p>Il modello moderno descrive gli elettroni con orbitali, regioni in cui è probabile trovarli; i livelli di Bohr restano utili per contare gli elettroni di valenza.</p></div>
+<div class="note reveal d3"><div class="lbl">⚠️ Semplificazione</div><p>Il modello moderno descrive gli elettroni con orbitali; il modello a gusci resta utile per contare gli elettroni di valenza degli elementi dei gruppi principali.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Gli orbitali e gli elettroni di valenza</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="illu reveal d2" style="width:auto;"><svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema di un orbitale s occupato da due elettroni"><circle cx="210" cy="160" r="14" fill="#e6533b" stroke="#1c1714" stroke-width="3"/><circle cx="210" cy="160" r="120" fill="#3f7e8c" fill-opacity=".3" stroke="#3f7e8c" stroke-width="4"/><circle cx="150" cy="105" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/><circle cx="275" cy="210" r="11" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/></svg><div class="illu-cap">orbitale s: al massimo 2 elettroni</div></div></div>
+<div class="stack"><div class="stack reveal d1"><p class="body">Un <b>orbitale</b> descrive lo stato di un elettrone e permette di calcolare dove è più probabile trovarlo. Ognuno può ospitarne al massimo <b>2</b>.</p><p class="body">Ogni elemento, allo stato neutro, ha un numero di elettroni specifico, diverso da quello degli altri elementi. Da questo numero dipendono anche gli orbitali occupati.</p><p class="body">In genere gli elettroni negli orbitali più esterni sono gli <b>elettroni di valenza</b>: partecipano alla formazione dei legami chimici. Negli elementi di transizione possono contribuire anche elettroni più interni.</p></div></div>
+</div>
 <div class="page-num"></div>
 </section>
 
 <section class="slide closing">
 <div class="closing-inner">
 <h2 class="h-mega reveal">Tutto parte dal nucleo.</h2>
-<p class="lead reveal d1">I protoni identificano l'elemento, i neutroni ne fissano la massa e gli elettroni esterni ne decidono il comportamento chimico.</p>
+<p class="lead reveal d1">I protoni identificano l'elemento, protoni e neutroni determinano quasi tutta la massa dell'atomo e gli elettroni esterni ne decidono il comportamento chimico.</p>
 <div class="closing-actions reveal d2">
-<a class="chip closing-primary" href="../00-indice-ch.html">Torna all’indice</a>
+<a class="chip closing-primary" href="ch01-02-tavola-periodica.html">Prossimo → CH01.02 · La tavola periodica</a>
 </div>
 </div>
 <div class="page-num"></div>

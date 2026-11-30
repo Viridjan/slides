@@ -1,0 +1,119 @@
+<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le funzioni dei cosmetici · CH04.03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f4ece0;--paper-2:#ece0cf;--ink:#1c1714;--ink-soft:#3a322c;--ink-faint:#6b5f54;--red:#e6533b;--teal:#163b35;--teal-2:#1f5249;--gold:#e6c14a;--gold-deep:#d98a2b;--sky:#3f7e8c;--line:#d8c9b4;--font-display:"Fraunces",Georgia,serif;--font-body:"Space Grotesk",sans-serif;--font-mono:"Space Mono",monospace;--stage-bg:#241d17;--slide-bg:var(--paper);--ease:cubic-bezier(.2,.8,.2,1);--dur:.6s;}*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:var(--stage-bg)}.deck-viewport{position:fixed;inset:0;overflow:hidden}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--slide-bg)}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;padding:96px 112px;font-family:var(--font-body);color:var(--ink);background:var(--slide-bg)}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto}.slide:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(216,201,180,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(216,201,180,.22) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}.slide>*{position:relative;z-index:1}.reveal{opacity:0;transform:translateY(22px);transition:.5s ease}.visible .reveal{opacity:1;transform:none}.title-slide{padding:0;display:grid;grid-template-columns:1.35fr 1fr}.title-left{padding:110px;display:flex;flex-direction:column;justify-content:center}.title-right{position:relative;background:var(--teal);display:grid;place-items:center;overflow:hidden}.title-right:before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--sky),var(--teal-2));right:-160px;top:-150px}.title-right>div,.title-right>svg{position:relative;z-index:2}.h-mega{font:900 116px/.88 var(--font-display);letter-spacing:-3px}.h-sec{font:900 70px/.98 var(--font-display);max-width:1500px}.lead{font-size:30px;line-height:1.42;color:var(--ink-soft);max-width:1450px;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}.card{background:#fffaf2;border-left:6px solid var(--teal);padding:24px 28px;box-shadow:0 12px 30px rgba(28,23,20,.10);min-height:130px}.card:nth-child(2n){border-color:var(--sky)}.card:nth-child(3n){border-color:var(--gold-deep)}.card b{display:block;font:800 28px/1.2 var(--font-display);margin-bottom:8px}.card p{font-size:24px;line-height:1.36;color:var(--ink-soft)}.analogy{display:inline-flex;align-items:center;gap:16px;background:var(--teal);color:var(--paper);border-radius:50px;padding:15px 26px;font-size:25px;font-weight:600;margin-top:34px}.analogy .big{font:900 31px var(--font-display);color:var(--gold)}.illu{width:470px;background:#fbf5ec;border:3px solid var(--ink);border-radius:20px;box-shadow:9px 10px rgba(28,23,20,.14);padding:34px}.illu-cap{font:20px var(--font-mono);color:var(--ink-faint);text-align:center;margin-top:15px}.agenda-item{display:flex;gap:20px;border-bottom:2px dashed var(--line);padding:14px 4px}.agenda-item .n{font:700 23px var(--font-mono);color:var(--red);min-width:52px}.agenda-item b{font-size:27px}.closing{background:var(--teal);color:var(--paper)}.closing .h-sec,.closing .lead{color:var(--paper)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:28px}.sources a{font:18px/1.35 var(--font-mono);color:var(--paper);text-underline-offset:3px}.page-num{position:absolute;right:110px;bottom:45px;font:22px var(--font-mono);color:var(--ink-faint)}.page-num b{font-size:30px;color:var(--red)}.deck-author{position:absolute;left:112px;bottom:46px;font:18px var(--font-mono);color:var(--ink-faint)}.closing .deck-author{color:var(--paper)}.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--red);z-index:20}.home-btn{position:fixed;left:18px;bottom:18px;z-index:30;color:var(--paper);background:rgba(28,23,20,.7);border-radius:99px;padding:8px 15px;text-decoration:none;font:15px var(--font-mono)}.closing-actions{margin-top:30px}.closing-actions a{display:inline-block;color:var(--ink);background:var(--gold);padding:14px 24px;border-radius:40px;text-decoration:none;font-weight:700}@media print{html,body{overflow:visible}.deck-viewport,.deck-stage{position:static;transform:none!important}.slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}}</style>
+<link rel="stylesheet" href="../theme-corsi.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<style>
+.big-number{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.big-number .value{font:900 300px/.9 var(--font-display);color:var(--accent);letter-spacing:-8px;}
+.big-number .unit{font:700 40px var(--font-display);color:var(--ink);margin-top:10px;}
+.notation{font-size:110px;text-align:center;color:var(--ink);}
+.atom-figure{display:flex;align-items:center;gap:36px;}
+.vs-field{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:3px solid var(--ink);}
+.vs-field>div{padding:36px 40px;}
+.vs-field>div+div{border-left:3px dashed var(--ink);}
+.vs-field h3{font:900 44px var(--font-display);margin-bottom:6px;}
+.vs-field .formula{font-size:64px;margin:12px 0 18px;}
+.vs-field p{font-size:24px;line-height:1.4;color:var(--ink-soft);}
+.shells{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px;align-items:end;}
+.shell{background:var(--card-bg,#fffaf2);border:3px solid var(--ink);padding:24px;}
+.shell:nth-child(1){min-height:200px}.shell:nth-child(2){min-height:250px}.shell:nth-child(3){min-height:300px}.shell:nth-child(4){min-height:350px}
+.shell b{font:700 24px var(--font-mono);color:var(--red);}
+.shell h3{font:900 34px var(--font-display);margin:10px 0;}
+.shell p{font-size:23px;line-height:1.35;color:var(--ink-soft);}
+</style>
+</head>
+<body class="course-ch">
+<div class="deck-viewport">
+<main class="deck-stage">
+<section class="slide title-slide">
+<div class="title-left">
+<h1 class="h-mega reveal">Le funzioni dei cosmetici</h1>
+<p class="lead reveal">Pulire, mantenere in buono stato e valorizzare: funzione igienica, eutrofica ed estetica.</p>
+</div>
+<div class="title-right">
+<div class="illu">
+<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre cerchi: igiene, salute e bellezza"><circle cx="120" cy="160" r="75" fill="#3f7e8c" stroke="#1c1714" stroke-width="3"/><text x="120" y="167.7" text-anchor="middle" font-family="Space Mono,monospace" font-size="22" font-weight="700" fill="#f4ece0">igiene</text><circle cx="300" cy="110" r="75" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/><text x="300" y="117.7" text-anchor="middle" font-family="Space Mono,monospace" font-size="22" font-weight="700" fill="#1c1714">salute</text><circle cx="290" cy="230" r="75" fill="#e6533b" stroke="#1c1714" stroke-width="3"/><text x="290" y="237.0" text-anchor="middle" font-family="Space Mono,monospace" font-size="20" font-weight="700" fill="#f4ece0">bellezza</text></svg>
+<div class="illu-cap">igiene · salute · bellezza</div>
+</div>
+</div>
+<div class="page-num"></div>
+<div class="deck-author">Francesco Antonio Binetti</div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Da dove arrivano le impurità</h2>
+<p class="lead reveal d1">L’igiene è importante per la salute e la bellezza della pelle: l’ambiente mette continuamente alla prova il mantello cutaneo.</p>
+<div class="grid2 reveal d2">
+<div class="card red"><h3>Dall’ambiente</h3><p>Inquinamento, polvere e agenti atmosferici.</p></div>
+<div class="card teal"><h3>Dal nostro organismo</h3><p>Sudore, sebo, microdesquamazione cutanea e metaboliti.</p></div>
+</div>
+<div class="note reveal d3"><div class="lbl">Perché rimuoverle</div><p>Queste impurità possono favorire lo sviluppo di microrganismi patogeni e ostacolare le normali funzioni della pelle. Il detergente aiuta a rimuoverle. Sebo e sudore svolgono anche funzioni fisiologiche.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La funzione igienica</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="stack reveal d1"><p class="body">Elimina lo sporco dalla superficie dell’epidermide, rispettandone il più possibile le caratteristiche fisiologiche.</p><p class="body">Il <b>bagno</b>, locale o generale, è da sempre l’operazione principale dell’igiene e della pratica cosmetica. All’acqua si associano prodotti che facilitano la pulizia di viso e corpo.</p></div></div>
+<div class="stack"><div class="reveal d2">
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🧼</span><div><b style="font-size:27px;">Pelle</b><br><span style="font-size:23px;color:var(--ink-faint);">Saponi, syndet, creme e latti detergenti.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🚿</span><div><b style="font-size:27px;">Capelli</b><br><span style="font-size:23px;color:var(--ink-faint);">Shampoo.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🪥</span><div><b style="font-size:27px;">Cavità orale</b><br><span style="font-size:23px;color:var(--ink-faint);">Dentifrici e altri prodotti per l’igiene.</span></div></div>
+</div></div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La funzione eutrofica</h2>
+<p class="lead reveal d1"><b>Eutrofia</b> deriva dal greco e significa “buon nutrimento”. La funzione eutrofica è la proprietà di svariati cosmetici di mantenere nelle migliori condizioni i tessuti su cui si applicano.</p>
+<div class="vs-field reveal d2">
+<div><h3>Cosmetico</h3><p>Mantiene il corretto trofismo cutaneo: apporta sostanze sintetiche o naturali che sostengono i normali eventi fisiologici di una pelle sana. Per esempio, una crema emolliente può ridurre la sensazione di secchezza.</p></div>
+<div><h3>Farmaco</h3><p>Nel confronto con il cosmetico, agisce su una superficie non sana per guarirla. Più in generale può servire a trattare o prevenire malattie, a formulare una diagnosi o a modificare funzioni fisiologiche con un’azione farmacologica, immunologica o metabolica (direttiva 2001/83/CE).</p></div>
+</div>
+<div class="analogy reveal d3"><span class="big">Regola:</span> <span>il cosmetico mantiene, non cura.</span></div>
+<div class="page-num"></div>
+<div class="source-footer" data-source-footer="true" style="position:absolute;left:220px;bottom:14px;z-index:4;display:grid;grid-template-columns:repeat(2,max-content);align-items:start;gap:5px 24px;max-width:1500px;"><a data-source-origin="auto" href="https://eur-lex.europa.eu/eli/dir/2001/83" target="_blank" rel="noopener noreferrer" title="Fonte ufficiale: Direttiva 2001/83/CE sui medicinali — EUR-Lex" aria-label="Fonte ufficiale: Direttiva 2001/83/CE sui medicinali — EUR-Lex" style="font-family:var(--font-mono,monospace);font-size:16px;line-height:1.25;color:var(--teal,#163b35);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Fonte: Direttiva 2001/83/CE sui medicinali — EUR-Lex ↗</a></div></section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La funzione estetica</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="stack reveal d1"><p class="body">Completa il circolo <b>igiene–salute–bellezza</b>: il cosmetico mantiene la pelle pulita e in buone condizioni e ne valorizza l’aspetto.</p><p class="body">Può agire positivamente sulle percezioni della <b>vista</b> e dell’<b>olfatto</b>.</p></div></div>
+<div class="stack"><div class="grid2 reveal d2">
+<div class="card red"><h3>Olfatto</h3><p>Un profumo gradevole e attraente può esaltare la personalità.</p></div>
+<div class="card teal"><h3>Vista</h3><p>Un trucco armonioso e sofisticato può esaltare la personalità o camuffare inestetismi.</p></div>
+</div></div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide closing">
+<div class="closing-inner">
+<h2 class="h-mega reveal">Pulire, mantenere, valorizzare.</h2>
+<p class="lead reveal d1">Le funzioni igienica, eutrofica ed estetica si completano senza sostituire una cura medica.</p>
+<div data-source-list="true" style="margin-top:36px;text-align:left;"><div style="font-family:var(--font-mono,monospace);font-size:19px;letter-spacing:2px;text-transform:uppercase;color:var(--gold,#e6c14a);margin-bottom:10px;">Fonti e approfondimenti</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px 30px;font-family:var(--font-mono,monospace);font-size:18px;line-height:1.25;color:rgba(255,255,255,.92);"><a href="https://eur-lex.europa.eu/eli/dir/2001/83" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.92);text-decoration:underline;text-underline-offset:3px;">Direttiva 2001/83/CE sui medicinali — EUR-Lex ↗</a></div></div><div class="closing-actions reveal d2">
+<a class="chip closing-primary" href="ch04-04-fitocosmesi.html">Prossimo → CH04.04 · Fitocosmesi</a>
+</div>
+</div>
+<div class="page-num"></div>
+</section>
+</main>
+</div>
+<div class="progress"></div>
+<a class="home-btn" href="../00-indice-ch.html">↩ Indice</a>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script src="../deck.js"></script>
+</body>
+</html>

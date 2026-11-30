@@ -3,6 +3,19 @@
 // Scale for each field: 0 = weak, 1 = acceptable, 2 = strong.
 // Fields: coverage, clarity, examples, correctness, freshness.
 window.QUALITY_INDEX = {
+  "decks/ch01-01-atomo.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch01-02-tavola-periodica.html": { coverage: 2, clarity: 2, examples: 1, correctness: 2, freshness: 2 },
+  "decks/ch01-03-legami-chimici.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch02-01-reazioni-chimiche.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch02-02-sostanze-miscugli.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch02-03-passaggi-stato.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch02-04-acidi-basi-ph.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch02-05-ph-cosmetici.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch03-01-idrocarburi-gruppi-funzionali.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
+  "decks/ch04-01-normativa-produzione.html": { coverage: 2, clarity: 2, examples: 2, correctness: 1, freshness: 1 },
+  "decks/ch04-02-etichette-inci.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 1 },
+  "decks/ch04-03-funzioni-cosmetici.html": { coverage: 2, clarity: 2, examples: 1, correctness: 2, freshness: 2 },
+  "decks/ch04-04-fitocosmesi.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
   "decks/hs01-componenti.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 2 },
   "decks/hs02-hard-disk-filesystem.html": { coverage: 2, clarity: 2, examples: 1, correctness: 2, freshness: 2 },
   "decks/hs03-os.html": { coverage: 2, clarity: 2, examples: 2, correctness: 2, freshness: 1 },

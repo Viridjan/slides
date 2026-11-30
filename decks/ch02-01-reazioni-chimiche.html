@@ -1,0 +1,144 @@
+<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reazioni ed equazioni · CH02.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f4ece0;--paper-2:#ece0cf;--ink:#1c1714;--ink-soft:#3a322c;--ink-faint:#6b5f54;--red:#e6533b;--teal:#163b35;--teal-2:#1f5249;--gold:#e6c14a;--gold-deep:#d98a2b;--sky:#3f7e8c;--line:#d8c9b4;--font-display:"Fraunces",Georgia,serif;--font-body:"Space Grotesk",sans-serif;--font-mono:"Space Mono",monospace;--stage-bg:#241d17;--slide-bg:var(--paper);--ease:cubic-bezier(.2,.8,.2,1);--dur:.6s;}*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:var(--stage-bg)}.deck-viewport{position:fixed;inset:0;overflow:hidden}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--slide-bg)}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;padding:96px 112px;font-family:var(--font-body);color:var(--ink);background:var(--slide-bg)}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto}.slide:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(216,201,180,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(216,201,180,.22) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}.slide>*{position:relative;z-index:1}.reveal{opacity:0;transform:translateY(22px);transition:.5s ease}.visible .reveal{opacity:1;transform:none}.title-slide{padding:0;display:grid;grid-template-columns:1.35fr 1fr}.title-left{padding:110px;display:flex;flex-direction:column;justify-content:center}.title-right{position:relative;background:var(--teal);display:grid;place-items:center;overflow:hidden}.title-right:before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--sky),var(--teal-2));right:-160px;top:-150px}.title-right>div,.title-right>svg{position:relative;z-index:2}.h-mega{font:900 116px/.88 var(--font-display);letter-spacing:-3px}.h-sec{font:900 70px/.98 var(--font-display);max-width:1500px}.lead{font-size:30px;line-height:1.42;color:var(--ink-soft);max-width:1450px;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}.card{background:#fffaf2;border-left:6px solid var(--teal);padding:24px 28px;box-shadow:0 12px 30px rgba(28,23,20,.10);min-height:130px}.card:nth-child(2n){border-color:var(--sky)}.card:nth-child(3n){border-color:var(--gold-deep)}.card b{display:block;font:800 28px/1.2 var(--font-display);margin-bottom:8px}.card p{font-size:24px;line-height:1.36;color:var(--ink-soft)}.analogy{display:inline-flex;align-items:center;gap:16px;background:var(--teal);color:var(--paper);border-radius:50px;padding:15px 26px;font-size:25px;font-weight:600;margin-top:34px}.analogy .big{font:900 31px var(--font-display);color:var(--gold)}.illu{width:470px;background:#fbf5ec;border:3px solid var(--ink);border-radius:20px;box-shadow:9px 10px rgba(28,23,20,.14);padding:34px}.illu-cap{font:20px var(--font-mono);color:var(--ink-faint);text-align:center;margin-top:15px}.agenda-item{display:flex;gap:20px;border-bottom:2px dashed var(--line);padding:14px 4px}.agenda-item .n{font:700 23px var(--font-mono);color:var(--red);min-width:52px}.agenda-item b{font-size:27px}.closing{background:var(--teal);color:var(--paper)}.closing .h-sec,.closing .lead{color:var(--paper)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:28px}.sources a{font:18px/1.35 var(--font-mono);color:var(--paper);text-underline-offset:3px}.page-num{position:absolute;right:110px;bottom:45px;font:22px var(--font-mono);color:var(--ink-faint)}.page-num b{font-size:30px;color:var(--red)}.deck-author{position:absolute;left:112px;bottom:46px;font:18px var(--font-mono);color:var(--ink-faint)}.closing .deck-author{color:var(--paper)}.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--red);z-index:20}.home-btn{position:fixed;left:18px;bottom:18px;z-index:30;color:var(--paper);background:rgba(28,23,20,.7);border-radius:99px;padding:8px 15px;text-decoration:none;font:15px var(--font-mono)}.closing-actions{margin-top:30px}.closing-actions a{display:inline-block;color:var(--ink);background:var(--gold);padding:14px 24px;border-radius:40px;text-decoration:none;font-weight:700}@media print{html,body{overflow:visible}.deck-viewport,.deck-stage{position:static;transform:none!important}.slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}}</style>
+<link rel="stylesheet" href="../theme-corsi.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<style>
+.big-number{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.big-number .value{font:900 300px/.9 var(--font-display);color:var(--accent);letter-spacing:-8px;}
+.big-number .unit{font:700 40px var(--font-display);color:var(--ink);margin-top:10px;}
+.notation{font-size:110px;text-align:center;color:var(--ink);}
+.atom-figure{display:flex;align-items:center;gap:36px;}
+.vs-field{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:3px solid var(--ink);}
+.vs-field>div{padding:36px 40px;}
+.vs-field>div+div{border-left:3px dashed var(--ink);}
+.vs-field h3{font:900 44px var(--font-display);margin-bottom:6px;}
+.vs-field .formula{font-size:64px;margin:12px 0 18px;}
+.vs-field p{font-size:24px;line-height:1.4;color:var(--ink-soft);}
+.shells{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px;align-items:end;}
+.shell{background:var(--card-bg,#fffaf2);border:3px solid var(--ink);padding:24px;}
+.shell:nth-child(1){min-height:200px}.shell:nth-child(2){min-height:250px}.shell:nth-child(3){min-height:300px}.shell:nth-child(4){min-height:350px}
+.shell b{font:700 24px var(--font-mono);color:var(--red);}
+.shell h3{font:900 34px var(--font-display);margin:10px 0;}
+.shell p{font-size:23px;line-height:1.35;color:var(--ink-soft);}
+</style>
+</head>
+<body class="course-ch">
+<div class="deck-viewport">
+<main class="deck-stage">
+<section class="slide title-slide">
+<div class="title-left">
+<h1 class="h-mega reveal">Reazioni ed equazioni</h1>
+<p class="lead reveal">Come si trasformano le sostanze e come si scrive e si bilancia un’equazione chimica.</p>
+</div>
+<div class="title-right">
+<div class="illu">
+<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beuta con una reazione in corso"><path d="M175 50 L175 130 L90 280 L330 280 L245 130 L245 50 Z" fill="#f4ece0" stroke="#1c1714" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M128 213 L90 280 L330 280 L292 213 Z" fill="#3f7e8c" stroke="#1c1714" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="190" cy="245" r="12" fill="#e6c14a" stroke="#1c1714" stroke-width="3"/><circle cx="230" cy="230" r="9" fill="#e6533b" stroke="#1c1714" stroke-width="3"/><circle cx="255" cy="258" r="10" fill="#f4ece0" stroke="#1c1714" stroke-width="3"/><line x1="160" y1="50" x2="260" y2="50" stroke="#1c1714" stroke-width="8"/></svg>
+<div class="illu-cap">reagenti → prodotti</div>
+</div>
+</div>
+<div class="page-num"></div>
+<div class="deck-author">Francesco Antonio Binetti</div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Dai reagenti ai prodotti</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="stack reveal d1"><p class="body">In una <b>reazione chimica</b> atomi e molecole interagiscono e formano nuove sostanze.</p><p class="body">Le sostanze che partecipano alla reazione sono i <b>reagenti</b>; quelle che si formano sono i <b>prodotti di reazione</b>.</p></div></div>
+<div class="stack"><div class="stack reveal d1"><p class="body">Reagenti e prodotti possono essere allo stato solido, liquido o aeriforme.</p><p class="body">Un’<b>equazione chimica</b> rappresenta la reazione in modo conciso, a parole oppure con formule e simboli.</p></div></div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">La stessa reazione, a parole e in simboli</h2>
+<div class="vs-field reveal d2">
+<div><h3>A parole</h3><p>ossido di mercurio → mercurio + ossigeno (per riscaldamento)</p></div>
+<div><h3>In simboli</h3><div class="formula">\(\ce{2HgO ->[\Delta] 2Hg + O2}\)</div><p>Mostra la composizione chimica delle sostanze che reagiscono e si formano, e le loro quantità relative.</p></div>
+</div>
+<div class="note reveal d3"><div class="lbl">⚠️ Sicurezza</div><p>È un esempio da leggere, non un esperimento da ripetere: il mercurio e i suoi composti sono tossici.</p></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Come si legge un’equazione</h2>
+<table class="table reveal d2">
+<thead><tr><th>Elemento</th><th>Significato</th></tr></thead>
+<tbody>
+<tr><td>→</td><td>Indica la direzione della reazione.</td></tr>
+<tr><td>⇌</td><td>La reazione procede in entrambe le direzioni.</td></tr>
+<tr><td>Sinistra e destra</td><td>I reagenti sono a sinistra della freccia, i prodotti a destra.</td></tr>
+<tr><td>+</td><td>Separa più reagenti o più prodotti.</td></tr>
+<tr><td>Sopra la freccia</td><td>Si scrivono le condizioni necessarie. Δ indica il calore.</td></tr>
+<tr><td>Coefficienti di reazione</td><td>Numeri interi davanti alle formule: bilanciano l’equazione e indicano i rapporti tra le quantità di reagenti e prodotti (in atomi, molecole o moli).</td></tr>
+<tr><td>(s) · (l) · (g) · (aq)</td><td>Solido · liquido · gas · in soluzione acquosa.</td></tr>
+</tbody>
+</table>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Quando un’equazione è bilanciata</h2>
+<div class="split even" style="height:auto;">
+<div class="stack"><div class="stack reveal d1"><p class="body">Un’equazione è <b>bilanciata</b> quando ogni elemento ha lo stesso numero di atomi tra i reagenti e tra i prodotti.</p><p class="body">Solo così fornisce informazioni quantitative corrette.</p></div></div>
+<div class="stack"><div class="note reveal d3"><div class="lbl">Regola pratica</div><p>Si cambiano i coefficienti davanti alle formule, mai i pedici. Cambiando un pedice si cambia sostanza: \(\ce{H2O}\) è acqua, \(\ce{H2O2}\) è perossido di idrogeno.</p></div></div>
+</div>
+<div class="analogy reveal d3"><span class="big">Regola:</span> <span>gli atomi si ridistribuiscono: non si creano e non si distruggono.</span></div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Bilanciare la decomposizione dell’acqua</h2>
+<div class="reveal d2">
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">1</span><div><b style="font-size:27px;">Identifica la reazione</b><br><span style="font-size:23px;color:var(--ink-faint);">Se serve, scrivila a parole: acqua → idrogeno + ossigeno.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">2</span><div><b style="font-size:27px;">Scrivi l’equazione sbilanciata</b><br><span style="font-size:23px;color:var(--ink-faint);">\(\ce{H2O -> H2 + O2}\)</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">3</span><div><b style="font-size:27px;">Conta e confronta</b><br><span style="font-size:23px;color:var(--ink-faint);">Gli H sono 2 e 2; gli O sono 1 e 2. L’ossigeno è da bilanciare.</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">4</span><div><b style="font-size:27px;">Metti i coefficienti interi</b><br><span style="font-size:23px;color:var(--ink-faint);">Con \(\ce{2H2O}\) gli O sono 2 e 2, ma gli H diventano 4 e 2: serve \(\ce{2H2}\).</span></div></div>
+<div class="agenda-item" style="border-color:var(--red);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">5</span><div><b style="font-size:27px;">Ricontrolla tutti gli elementi</b><br><span style="font-size:23px;color:var(--ink-faint);">\(\ce{2H2O -> 2H2 + O2}\): 4 H e 2 O in entrambi i membri. Nessun elemento si è sbilanciato.</span></div></div>
+</div>
+<div class="page-num"></div>
+</section>
+
+<section class="slide">
+<h2 class="h-sec reveal">Quattro schemi di reazione</h2>
+<table class="table reveal d2">
+<thead><tr><th>Tipo</th><th>Che cosa accade</th><th>Forma generale</th><th>Esempio</th></tr></thead>
+<tbody>
+<tr><td>Combinazione o sintesi</td><td>Due o più sostanze formano un prodotto.</td><td>\(\ce{A + B -> AB}\)</td><td>\(\ce{2H2 + O2 -> 2H2O}\)</td></tr>
+<tr><td>Decomposizione</td><td>Una sostanza ne produce due o più: è l’inverso della combinazione.</td><td>\(\ce{AB -> A + B}\)</td><td>\(\ce{2H2O -> 2H2 + O2}\)</td></tr>
+<tr><td>Semplice sostituzione</td><td>Un elemento reagisce con un composto e ne sostituisce un altro.</td><td>\(\ce{A + BC -> B + AC}\)</td><td>\(\ce{Zn + 2HCl -> ZnCl2 + H2}\)</td></tr>
+<tr><td>Doppia sostituzione</td><td>Due composti si scambiano i costituenti e ne formano due diversi.</td><td>\(\ce{AB + CD -> AD + CB}\)</td><td>\(\ce{AgNO3 + NaCl -> AgCl + NaNO3}\)</td></tr>
+</tbody>
+</table>
+<div class="page-num"></div>
+</section>
+
+<section class="slide closing">
+<div class="closing-inner">
+<h2 class="h-mega reveal">Cambiano le sostanze, non gli atomi.</h2>
+<p class="lead reveal d1">Un’equazione bilanciata mostra reagenti, prodotti, condizioni e quantità relative.</p>
+<div class="closing-actions reveal d2">
+<a class="chip closing-primary" href="ch02-02-sostanze-miscugli.html">Prossimo → CH02.02 · Sostanze e miscugli</a>
+</div>
+</div>
+<div class="page-num"></div>
+</section>
+</main>
+</div>
+<div class="progress"></div>
+<a class="home-btn" href="../00-indice-ch.html">↩ Indice</a>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});</script>
+<script src="../deck.js"></script>
+</body>
+</html>

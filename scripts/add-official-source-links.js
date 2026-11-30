@@ -4,6 +4,16 @@ const path = require('path');
 const decksDir = path.join(__dirname, '..', 'decks');
 
 const SOURCES = [
+  ['1223/2009', 'https://eur-lex.europa.eu/eli/reg/2009/1223/oj/ita', 'Regolamento (CE) n. 1223/2009 — EUR-Lex', /^ch04-0[12]/],
+  ['204/2015', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-12-04;204', 'D.Lgs. 204/2015 — Normattiva', /^ch04-01/],
+  ['Modello e PEC', 'https://www.salute.gov.it/new/it/tema/cosmetici/notifica-dei-siti-di-produzione/', 'Notifica dei siti di produzione — Ministero della Salute', /^ch04-01/],
+  ['2025/1175', 'https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/ita', 'Glossario degli ingredienti cosmetici — EUR-Lex', /^ch04-02/],
+  ['Come si calcolano pH e pOH', 'https://goldbook.iupac.org/terms/view/P04524', 'Definizione di pH — IUPAC Gold Book', /^ch02-04/],
+  ['Misurare il pH della pelle', 'https://pubmed.ncbi.nlm.nih.gov/23279097/', 'Misurazione del pH cutaneo — linee guida internazionali', /^ch02-05/],
+  ['Direttiva 2001/83/CE', 'https://eur-lex.europa.eu/eli/dir/2001/83', 'Direttiva 2001/83/CE sui medicinali — EUR-Lex', /^ch04-03/],
+  ['2023/1545', 'https://eur-lex.europa.eu/eli/reg/2023/1545/oj', 'Regolamento (UE) 2023/1545 — EUR-Lex', /^ch04-02/],
+  ['1004/2014', 'https://eur-lex.europa.eu/eli/reg/2014/1004/oj', 'Regolamento (UE) n. 1004/2014 — EUR-Lex', /^ch04-02/],
+  ['Isopropyl', 'https://eur-lex.europa.eu/eli/reg/2014/358/oj', 'Regolamento (UE) n. 358/2014 — EUR-Lex', /^ch04-02/],
   ['Git', 'https://git-scm.com/docs', 'Documentazione ufficiale Git', /^pr04-05/],
   ['gitignore', 'https://git-scm.com/docs/gitignore', 'gitignore — documentazione Git', /^pr04-05/],
   ['Notepad++', 'https://npp-user-manual.org/', 'Manuale ufficiale Notepad++', /^pr04-02/],

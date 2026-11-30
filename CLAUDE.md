@@ -604,6 +604,7 @@ published area, and record that exception here before creating files:
 | `pr` | Programmare | `pr01-01-introduzione-programmazione.html`, `pr02-01-introduzione.html`, `pr03-01-microbit.html` |
 | `ms` | Modellazione e stampa 3D | `ms01-tinkercad-introduzione.html` |
 | `gd` | Game Design | `gd01-introduzione.html` |
+| `ch` | Chimica e cosmetologia (indice separato `00-indice-ch.html`) | `ch01-01-atomo.html` |
 | `quiz` | Macroarea quizzes | `quiz-reti-web.html` |
 
 For new published decks, use the next available number in the relevant series
@@ -844,6 +845,32 @@ Navigation chain: gd01 → gd02 → gd03 → gd04 → gd05 → gd06 → gd07 →
 | `gd06-meccaniche.html` | Meccaniche e Interazione |
 | `gd07-processo.html` | Processo di Design |
 | `gd08-progettazione.html` | Progettare un Gioco Fisico |
+
+### Chimica e cosmetologia
+
+These decks are published in `00-indice-ch.html`, not `00-indice.html`; home
+buttons and the final closing action return there. Formulas use the local KaTeX
+in `assets/vendor/katex/`. The decks must retain all the information in the
+chemistry and cosmetology handout they are based on: correct errors and label
+repealed rules as historical, but do not drop topics.
+
+Navigation chain: ch01-01 → ch01-02 → ch01-03 → ch02-01 → ch02-02 → ch02-03 → ch02-04 → ch02-05 → ch03-01 → ch04-01 → ch04-02 → ch04-03 → ch04-04
+
+| File | Title |
+| --- | --- |
+| `ch01-01-atomo.html` | L'atomo |
+| `ch01-02-tavola-periodica.html` | La tavola periodica |
+| `ch01-03-legami-chimici.html` | I legami chimici |
+| `ch02-01-reazioni-chimiche.html` | Reazioni ed equazioni |
+| `ch02-02-sostanze-miscugli.html` | Sostanze pure e miscugli |
+| `ch02-03-passaggi-stato.html` | I passaggi di stato |
+| `ch02-04-acidi-basi-ph.html` | Acidi, basi e pH |
+| `ch02-05-ph-cosmetici.html` | Il pH dei cosmetici |
+| `ch03-01-idrocarburi-gruppi-funzionali.html` | Idrocarburi e gruppi funzionali |
+| `ch04-01-normativa-produzione.html` | Norme e produzione |
+| `ch04-02-etichette-inci.html` | Etichette e INCI |
+| `ch04-03-funzioni-cosmetici.html` | Le funzioni dei cosmetici |
+| `ch04-04-fitocosmesi.html` | La fitocosmesi |
 
 ### Quizzes
 

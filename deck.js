@@ -739,6 +739,32 @@
   const mq = matchMedia('(max-width: 820px)');
   let manualOverride = false;
 
+  // Plain-text version of KaTeX's MathML: H₂O, H⁺, 10⁻³, log 1/[H⁺].
+  // mphantom holds mhchem's invisible spacing letters, never visible content.
+  const SUP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻','n':'ⁿ' };
+  const SUB = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','−':'₋' };
+  const script = (text, map, mark) => {
+    const t = text.replace(/\s+/g, '');
+    if (!t) return '';
+    return [...t].every(c => map[c]) ? [...t].map(c => map[c]).join('') : `${mark}(${t})`;
+  };
+  const mathText = node => {
+    if (node.nodeType === 3) return node.textContent;
+    const tag = (node.localName || '').toLowerCase();
+    if (tag === 'annotation' || tag === 'mphantom') return '';
+    const parts = [...node.childNodes].map(mathText);
+    if (tag === 'msub') return parts[0] + script(parts[1], SUB, '_');
+    if (tag === 'msup') return parts[0] + script(parts[1], SUP, '^');
+    if (tag === 'msubsup') {
+      const sub = script(parts[1], SUB, '_');
+      const sup = script(parts[2], SUP, '^');
+      return parts[0].trim() ? parts[0] + sub + sup : sup + sub;
+    }
+    if (tag === 'mfrac') return ` ${parts[0].trim()}/${parts[1].trim()} `;
+    if (tag === 'mover') return parts[1].trim() ? `${parts[0]}(${parts[1].trim()})` : parts[0];
+    return parts.join('');
+  };
+
   // textContent alone concatenates across <br> with no space ("Introduzione<br>alla"
   // becomes "Introduzionealla") — decks use <br> constantly for manual line breaks in
   // headings, so read from a clone with <br> swapped for a space instead of relying on
@@ -747,9 +773,11 @@
     if (!el) return '';
     const clone = el.cloneNode(true);
     clone.querySelectorAll('br').forEach(br => br.replaceWith(' '));
-    // KaTeX formulas exist twice: keep the MathML text (arrows are characters there,
-    // SVG in the visual copy) and drop the visual copy and the TeX source annotation.
-    clone.querySelectorAll('.katex-html,.katex annotation').forEach(m => m.remove());
+    // KaTeX formulas exist twice: read the MathML copy as plain text.
+    clone.querySelectorAll('.katex').forEach(k => {
+      const math = k.querySelector('math');
+      if (math) k.replaceWith(mathText(math));
+    });
     return (clone.textContent || '').replace(/\s+/g, ' ').trim();
   };
   // h1/h2/.lead are excluded from the generic walk too: renderSlide() already
@@ -791,7 +819,9 @@
       }
       // Mixed content such as .analogy ("<span>In pratica:</span> text") keeps
       // its text in bare text nodes; descending would drop them, so read it whole.
-      const mixed = [...child.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      // A formula is text too: descending would split it into single symbols.
+      const mixed = [...child.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim()) ||
+        (n.nodeType === 1 && n.matches('.katex,.katex-display')));
       if (child.children.length && !mixed) { walk(child, out); continue; }
       const t = cleanText(child);
       if (t) out.push({ type: 'p', text: t });
