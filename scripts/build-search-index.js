@@ -3,10 +3,10 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const indexPath = path.join(root, '00-indice.html');
+// Every index page whose cards are searchable. Only 00-indice-gd.html is
+// left out: it has no search box.
+const indexPaths = ['00-indice.html', '00-indice-ch.html'].map(file => path.join(root, file));
 const outPath = path.join(root, 'search-index.js');
-
-const html = fs.readFileSync(indexPath, 'utf8');
 
 const stripTags = value => value
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -72,13 +72,15 @@ const pick = (block, className) => {
   return match ? stripTags(match[1]) : '';
 };
 
-const sectionFor = offset => {
+const sectionFor = (html, offset) => {
   const before = html.slice(0, offset);
   const labelMatch = [...before.matchAll(/<div class="section-label">([\s\S]*?)<\/div>/g)].pop();
   return labelMatch ? stripTags(labelMatch[1]) : '';
 };
 
 const cards = [];
+for (const indexPath of indexPaths) {
+const html = fs.readFileSync(indexPath, 'utf8');
 const cardPattern = /<a class="module-card[^"]*" href="([^"]+\.html)">([\s\S]*?)<\/a>/g;
 let match;
 
@@ -92,7 +94,7 @@ while ((match = cardPattern.exec(html))) {
 
   cards.push({
     href,
-    section: sectionFor(match.index),
+    section: sectionFor(html, match.index),
     code: pick(block, 'card-num'),
     title: pick(block, 'card-title'),
     description: pick(block, 'card-desc'),
@@ -100,6 +102,7 @@ while ((match = cardPattern.exec(html))) {
     text,
     slides
   });
+}
 }
 
 const banner = [

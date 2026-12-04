@@ -23,6 +23,18 @@ html,body{min-height:100%;background:var(--paper);color:var(--ink);font-family:v
 .header-nav h1{font:900 52px/1.1 var(--font-display);flex:1;text-align:center;color:var(--course-dark);}
 .nav-chev{font:700 22px var(--font-mono);letter-spacing:-2px;color:var(--accent);text-decoration:none;flex-shrink:0;}
 .nav-chev:hover,.nav-chev:focus-visible{color:var(--course-dark);}
+.search-panel{margin:22px auto 0;max-width:820px;}
+.search-box{position:relative;}
+.search-box::before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-50%);font:900 26px var(--font-display);color:var(--accent);pointer-events:none;}
+.course-search{width:100%;appearance:none;background:var(--card-bg);border:2px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;color:var(--ink);font:20px/1.2 var(--font-body);padding:16px 52px 16px 56px;outline:none;transition:border-color .2s ease;}
+.course-search::placeholder{color:var(--ink-faint);}
+.course-search:focus{border-color:var(--accent);}
+.course-search::-webkit-search-cancel-button{display:none;}
+.search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-faint);font:18px/1 var(--font-mono);cursor:pointer;display:none;}
+.search-clear:hover{color:var(--ink);border-color:var(--accent);}
+.search-meta{margin-top:10px;font:13px var(--font-mono);letter-spacing:.4px;color:var(--ink-faint);min-height:18px;}
+body.search-active .section-group.collapsed .module-grid{display:grid;}
+body.search-active .section-group.search-hidden,body.search-active .module-card.search-hidden{display:none;}
 .section-group+.section-group{margin-top:28px;}
 .section-label{font:700 14px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border:2px solid var(--line);padding:14px 18px;background:var(--card-bg);}
 .section-label::before{content:"▶";font-size:11px;transition:transform .15s;}
@@ -48,6 +60,13 @@ html,body{min-height:100%;background:var(--paper);color:var(--ink);font-family:v
       <a class="nav-chev" href="00-indice-gd.html" title="Game Design">&lt;&lt;&lt;</a>
       <h1>Chimica e cosmetologia</h1>
       <a class="nav-chev" href="00-indice.html" title="Educazione digitale">&gt;&gt;&gt;</a>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="search-box">
+        <input id="courseSearch" class="course-search" type="search" autocomplete="off" placeholder="Cerca per parola chiave, modulo o argomento" aria-label="Cerca nei moduli">
+        <button id="courseSearchClear" class="search-clear" type="button" aria-label="Cancella ricerca">×</button>
+      </div>
+      <div id="courseSearchMeta" class="search-meta" aria-live="polite"></div>
     </div>
   </header>
 
@@ -155,6 +174,84 @@ document.querySelectorAll('.section-label').forEach(label => {
   label.addEventListener('click', toggle);
   label.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
 });
+</script>
+<script src="search-index.js"></script>
+<script>
+// Same matching rules as the search in 00-indice.html; the deck text comes
+// from search-index.js (scripts/build-search-index.js).
+const searchInput=document.getElementById('courseSearch');
+const searchClear=document.getElementById('courseSearchClear');
+const searchMeta=document.getElementById('courseSearchMeta');
+const deckSearchIndex=new Map((window.COURSE_SEARCH_INDEX||[]).map(item=>[item.href,item]));
+const normalizeSearch=text=>(text||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+const searchTokens=text=>normalizeSearch(text).match(/[a-z0-9]+/g)||[];
+const searchRoot=token=>{
+  if(token.length<5)return token;
+  if(/zioni?$/.test(token))return token.replace(/zioni?$/,'zion');
+  if(/ment[io]$/.test(token))return token.replace(/ment[io]$/,'ment');
+  return /[aeio]$/.test(token)?token.slice(0,-1):token;
+};
+const tokenVariantMatch=(token,term)=>token===term
+  || (token.length>=4&&term.length>=4&&(searchRoot(token)===searchRoot(term)||token.startsWith(term)||term.startsWith(token)));
+const textMatchRank=(text,query,terms)=>{
+  if(!terms.length)return 0;
+  const tokens=searchTokens(text);
+  if(terms.length>1&&normalizeSearch(text).includes(query))return 4;
+  if(terms.every(term=>tokens.includes(term)))return 3;
+  if(terms.every(term=>tokens.some(token=>tokenVariantMatch(token,term))))return 2;
+  return 0;
+};
+const bestMatchingSlide=(slides,query,terms)=>(slides||[]).map(slide=>{
+  const rank=textMatchRank(slide.text,query,terms);
+  if(!rank)return null;
+  const tokens=searchTokens(slide.text);
+  let score=rank*100;
+  terms.forEach(term=>{
+    score+=tokens.filter(token=>token===term).length*8;
+    score+=tokens.filter(token=>token!==term&&tokenVariantMatch(token,term)).length*2;
+  });
+  return {slide,score};
+}).filter(Boolean).sort((a,b)=>b.score-a.score||a.slide.number-b.slide.number)[0]||null;
+const sectionGroups=[...document.querySelectorAll('.section-group')];
+const cards=[...document.querySelectorAll('.module-card[href]')].map(card=>{
+  const href=card.getAttribute('href');
+  const indexed=deckSearchIndex.get(href)||{};
+  const group=card.closest('.section-group');
+  card.dataset.baseHref=href;
+  return {card,group,indexed,
+    metadata:[group?.querySelector('.section-label')?.textContent,href,card.textContent,indexed.topics].join(' '),
+    title:card.querySelector('.card-title')?.textContent||''};
+});
+const applySearch=()=>{
+  const terms=searchTokens(searchInput.value);
+  const query=terms.join(' ');
+  const active=terms.length>0;
+  document.body.classList.toggle('search-active',active);
+  searchClear.style.display=active?'block':'none';
+  let matches=0;
+  cards.forEach(item=>{
+    const {card}=item;
+    card.style.removeProperty('order');
+    card.setAttribute('href',card.dataset.baseHref);
+    card.classList.remove('search-hidden');
+    if(!active)return;
+    const metadataRank=textMatchRank(item.metadata,query,terms);
+    const titleRank=textMatchRank(item.title,query,terms);
+    const slideMatch=bestMatchingSlide(item.indexed.slides,query,terms);
+    if(!metadataRank&&!slideMatch){card.classList.add('search-hidden');return;}
+    matches++;
+    card.style.order=String(-Math.max(metadataRank*100+(titleRank?80:0),slideMatch?.score||0));
+    if(slideMatch)card.setAttribute('href',`${card.dataset.baseHref}#slide-${slideMatch.slide.number}`);
+  });
+  sectionGroups.forEach(group=>{
+    const found=!active||Boolean(group.querySelector('.module-card:not(.search-hidden)'));
+    group.classList.toggle('search-hidden',!found);
+    group.querySelector('.section-label')?.setAttribute('aria-expanded',String(active?found:!group.classList.contains('collapsed')));
+  });
+  searchMeta.textContent=!active?'':matches===0?'Nessun risultato':`${matches} risultat${matches===1?'o':'i'}`;
+};
+searchInput.addEventListener('input',applySearch);
+searchClear.addEventListener('click',()=>{searchInput.value='';applySearch();searchInput.focus();});
 </script>
 </body>
 </html>
