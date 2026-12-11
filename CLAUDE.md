@@ -37,8 +37,8 @@ Entry points:
 - `decks/quiz-*.html` files are standalone macroarea quizzes.
 - `mappa-concettuale.mmd` is a Mermaid concept map.
 
-All published decks live in `decks/`; only the two index pages
-(`00-indice.html`, `00-indice-gd.html`), `index.html`, the shared engine
+All published decks live in `decks/`; only the three index pages
+(`00-indice.html`, `00-indice-gd.html`, `00-indice-ch.html`), `index.html`, the shared engine
 (`theme-corsi.css`, `deck.js`), the generated `*-index.js` data files and the
 `scripts/` tooling stay at the repo root.
 
@@ -1111,7 +1111,10 @@ node scripts/build-exercise-index.js
 ```
 
 The index search reads `search-index.js`, generated from the index cards and
-each deck's own slide HTML. Rebuild it after changing deck text or index cards:
+each deck's own slide HTML. `scripts/build-search-index.js` reads the cards of
+both `00-indice.html` and `00-indice-ch.html` (each page has its own search
+box over the same file); `00-indice-gd.html` has no search. Rebuild it after
+changing deck text or index cards:
 
 ```bash
 node scripts/build-search-index.js
