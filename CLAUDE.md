@@ -1165,3 +1165,7 @@ after the RW04/RW05 → Contenuti digitali renumbering — in the corresponding
 decks under `decks/`. The obsolete one-shot generator was removed because it
 still used the pre-renumbering `RW02` filenames and would create orphan
 duplicates that clash with the current numbering.
+
+## Scope
+
+Work only inside this repo. Do not read other repos or files outside it unless the user names them. (Supersystem rule, 2026-12-15.)
