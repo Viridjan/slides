@@ -11,6 +11,10 @@ comments with `node scripts/manage-ip-notice.js add`.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Repo map
+
+Read `INDEX.md` first: it maps every top-level path and says which file to edit for each common change. Update it whenever you add, move or delete a top-level file or folder.
+
 ## Parallel agents
 
 Claude Code and Codex often work in this repo **at the same time**. On entry,

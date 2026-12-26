@@ -224,6 +224,93 @@ code{font-family:var(--font-mono);}
 
 <div class="cross-reference-footer" data-cross-reference-footer="true"><a href="ia01-concetti-generali.html#slide-13">IA01 · Echo chamber, troll e fake news ↗</a></div></section>
 
+<!-- SEGNALI D'ERRORE 1: BIAS DEL SOPRAVVISSUTO -->
+<section class="slide">
+  <div class="split even">
+    <div class="col stack">
+      <h2 class="h-big reveal">I dati che <em class="hot">mancano</em></h2>
+      <p class="body reveal d1">Durante la Seconda guerra mondiale si studiarono i fori dei bombardieri rientrati alla base per decidere dove aggiungere corazza. L’idea iniziale era rinforzare le zone più colpite. Lo statistico Abraham Wald osservò il contrario: gli aerei abbattuti non erano nel campione. Se un aereo torna con le ali bucate, le ali reggono; i colpi mortali sono quelli sui motori, che non si vedono mai.</p>
+      <div class="note reveal d2">
+        <div class="lbl">Bias del sopravvissuto</div>
+        <p>È l’errore di trarre conclusioni solo dai casi che “sono arrivati fino a noi”, come i successi raccontati, i prodotti rimasti sul mercato e le recensioni pubblicate.</p>
+      </div>
+    </div>
+    <div class="col stack reveal d1">
+      <div class="illu">
+        <svg viewBox="0 0 360 260" role="img" aria-label="Sagoma di aereo con fori sulle ali e sulla coda, nessun foro sui motori">
+          <rect x="0" y="0" width="360" height="260" fill="#f4ece0"/>
+          <rect x="166" y="20" width="28" height="220" rx="14" fill="#3f7e8c"/>
+          <path d="M20 120 L166 104 L194 104 L340 120 L340 140 L194 134 L166 134 L20 140 Z" fill="#3f7e8c"/>
+          <path d="M126 222 L166 214 L194 214 L234 222 L234 234 L194 232 L166 232 L126 234 Z" fill="#3f7e8c"/>
+          <rect x="104" y="98" width="22" height="38" rx="6" fill="#163b35"/>
+          <rect x="234" y="98" width="22" height="38" rx="6" fill="#163b35"/>
+          <g fill="#e6533b">
+            <circle cx="48" cy="126" r="4"/><circle cx="66" cy="132" r="4"/><circle cx="82" cy="122" r="4"/>
+            <circle cx="292" cy="126" r="4"/><circle cx="310" cy="132" r="4"/><circle cx="276" cy="122" r="4"/>
+            <circle cx="180" cy="60" r="4"/><circle cx="176" cy="180" r="4"/><circle cx="186" cy="196" r="4"/>
+            <circle cx="148" cy="224" r="4"/><circle cx="214" cy="226" r="4"/>
+          </g>
+          <text x="96" y="160" font-family="Space Mono" font-size="12" fill="#1c1714">motore</text>
+          <text x="226" y="160" font-family="Space Mono" font-size="12" fill="#1c1714">motore</text>
+        </svg>
+        <div class="illu-cap">fori sugli aerei rientrati · nessuno sui motori</div>
+      </div>
+      <div class="analogy reveal d3"><span class="big">Regola:</span> prima di leggere i dati, chiediti chi è rimasto fuori dal campione.</div>
+    </div>
+  </div>
+  <div class="page-num"></div>
+</section>
+
+<!-- SEGNALI D'ERRORE 2: PIU' DATI NON SIGNIFICA PIU' DANNI -->
+<section class="slide">
+  <div class="center">
+    <h2 class="h-sec reveal">Più feriti, ma <em class="teal">meno morti</em></h2>
+    <p class="lead reveal d1">Si racconta che, dopo l’introduzione degli elmetti d’acciaio nella Prima guerra mondiale, i ricoveri per ferite alla testa aumentarono.</p>
+    <div class="grid2 reveal d2">
+      <div class="card red">
+        <h3>Che cosa sembra</h3>
+        <p>L’elmetto peggiora le cose: dopo la sua introduzione si contano più soldati feriti alla testa.</p>
+      </div>
+      <div class="card teal">
+        <h3>Che cosa succede</h3>
+        <p>Soldati che prima morivano sul colpo ora sopravvivono feriti e arrivano in ospedale. Il numero cresce perché si registrano casi che prima non venivano contati.</p>
+      </div>
+    </div>
+    <div class="note reveal d3">
+      <div class="lbl">💡 Nei dati di oggi</div>
+      <p>Lo stesso accade quando si introduce un controllo nuovo: più esami, più diagnosi; più segnalazioni, più casi registrati. Prima di dire che un fenomeno è aumentato, verifica se è cambiato il modo di misurarlo.</p>
+    </div>
+  </div>
+  <div class="page-num"></div>
+</section>
+
+<!-- SEGNALI D'ERRORE 3: ACCURATEZZA E PRECISIONE -->
+<section class="slide">
+  <div class="split">
+    <div class="col stack">
+      <h2 class="h-big reveal">Accurato o <em class="hot">preciso</em>?</h2>
+      <p class="body reveal d1">L’<b>accuratezza</b> misura quanto un risultato è vicino al valore vero. La <b>precisione</b> misura quanto risultati ripetuti sono vicini tra loro. Si può essere molto precisi e sbagliare sempre nello stesso modo.</p>
+      <table class="reveal d2">
+        <thead><tr><th>Risultati</th><th>Accurati</th><th>Precisi</th></tr></thead>
+        <tbody>
+          <tr><td>Vicini al centro e tra loro</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Raggruppati lontano dal centro</td><td>✗</td><td>✓</td></tr>
+          <tr><td>Sparsi intorno al centro</td><td>✓ in media</td><td>✗</td></tr>
+          <tr><td>Sparsi e lontani dal centro</td><td>✗</td><td>✗</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col stack reveal d1">
+      <div class="note teal">
+        <div class="lbl">Quando il valore vero non si conosce</div>
+        <p>Con una calcolatrice il risultato giusto è verificabile. Quando si cerca, per esempio, il punto più basso di una superficie che nessuno ha mai misurato, risultati ripetuti e coerenti possono dare una falsa sicurezza: sono precisi, ma non per questo accurati.</p>
+      </div>
+      <div class="analogy reveal d3"><span class="big">In pratica:</span> se tutte le fonti concordano, controlla che non sbaglino tutte allo stesso modo.</div>
+    </div>
+  </div>
+  <div class="page-num"></div>
+</section>
+
 <!-- SLIDE 4: RICONOSCERE SITO SICURO (S3) -->
 <section class="slide">
   <div class="center">
@@ -440,7 +527,7 @@ code{font-family:var(--font-mono);}
       <div class="note" style="background:var(--paper-2);">
         <div class="lbl">Esempi</div>
         <p>
-          🎬 Piattaforme video (YouTube, TikTok)<br>
+          🎬 Piattaforme video e social (YouTube…)<br>
           ✍️ Blog personali<br>
           😄 Siti umoristici e satirici<br>
           💬 Forum e community (Reddit…)

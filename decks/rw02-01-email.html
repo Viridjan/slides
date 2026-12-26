@@ -93,7 +93,7 @@ em.gold{font-style:italic;color:var(--gold-deep);}
 .title-left{padding:120px 90px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
 .title-left .tape{position:absolute;top:84px;left:90px;}
 .title-right{background:var(--teal-2);position:relative;overflow:hidden;display:grid;place-items:center;}
-.title-right::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2d7060,#0e2e28);right:-160px;top:-120px;animation:float 8s ease-in-out infinite alternate;}
+.title-right::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2d7060,#0e2e28);right:-160px;top:-120px;}
 @keyframes float{to{transform:translate(-30px,44px) scale(1.04);}}
 .agenda-list{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:1fr 1fr;gap:16px 60px;margin-top:16px;}
 .agenda-item{display:flex;align-items:center;gap:24px;border-bottom:2px dashed var(--line);padding:14px 4px;}
@@ -133,8 +133,8 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
 <!-- === SLIDE 1: TITLE === -->
 <section class="slide title-slide active visible">
   <div class="title-left">
-    <h1 class="h-big reveal">La <em class="teal">Posta</em><br>Elettronica</h1>
-    <p class="lead reveal" style="margin-top:26px;">Indirizzi email, struttura di un messaggio, comunicazione professionale, allegati, sicurezza e netiquette digitale.</p>
+    <h1 class="h-big">La <em class="teal">Posta</em><br>Elettronica</h1>
+    <p class="lead" style="margin-top:26px;">Indirizzi email, struttura di un messaggio, comunicazione professionale, allegati, sicurezza e netiquette digitale.</p>
 
   </div>
   <div class="title-right">
@@ -248,7 +248,7 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
   </section>
 
 <!-- === SLIDE 5: PIATTAFORME === -->
-<section class="slide" data-content-review-hash="3f0cd7d34a067131" data-content-review-date="2026-07-19">
+<section class="slide">
   <div class="center">
 
     <h2 class="h-sec reveal" style="margin-top:14px;">Le principali <em class="teal">piattaforme email</em></h2>
@@ -385,6 +385,27 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
   <div class="page-num"></div>
 </section>
 
+<!-- === GRUPPI DI CONTATTI === -->
+<section class="slide">
+  <div class="split">
+    <div class="col stack">
+      <h2 class="h-big reveal">Scrivere a <em class="teal">molte persone</em></h2>
+      <p class="body reveal d1">Quando scrivi spesso allo stesso insieme di persone, come una classe, un gruppo di colleghi o un elenco di clienti, crea un gruppo di contatti nella rubrica. Il gruppo ha un nome: lo scrivi nel campo del destinatario e il programma lo sostituisce con tutti gli indirizzi.</p>
+      <div class="note reveal d2">
+        <div class="lbl">⚠️ Privacy</div>
+        <p>Se le persone del gruppo non si conoscono tra loro, inserisci il gruppo in <b>CCN</b> e metti il tuo indirizzo nel campo <b>A</b>: nessuno vedrà gli indirizzi degli altri.</p>
+      </div>
+    </div>
+    <div class="col stack reveal d1">
+      <div class="agenda-item" style="border-color:var(--teal);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🔵</span><div><b style="font-size:27px;">Gmail</b><br><span style="font-size:23px;color:var(--ink-faint);">In Google Contatti seleziona le persone, poi <b>Gestisci etichette</b> → crea un’etichetta. Nel campo A scrivi il nome dell’etichetta.</span></div></div>
+      <div class="agenda-item" style="border-color:var(--sky);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🔷</span><div><b style="font-size:27px;">Outlook</b><br><span style="font-size:23px;color:var(--ink-faint);">In Persone scegli <b>Nuovo elenco contatti</b>, dai un nome e aggiungi gli indirizzi. Nel campo A scrivi il nome dell’elenco.</span></div></div>
+      <div class="agenda-item" style="border-color:var(--gold-deep);padding:12px 4px;"><span style="font-size:34px;min-width:50px;">🔁</span><div><b style="font-size:27px;">Tienilo aggiornato</b><br><span style="font-size:23px;color:var(--ink-faint);">Aggiungi chi entra e togli chi esce: un gruppo vecchio manda messaggi a persone che non dovrebbero riceverli.</span></div></div>
+      <div class="analogy reveal d3"><span class="big">Regola:</span> un gruppo, un nome, nessun indirizzo da riscrivere.</div>
+    </div>
+  </div>
+  <div class="page-num"></div>
+</section>
+
 <!-- === SLIDE 9: OGGETTO === -->
 <section class="slide">
   <div class="center">
@@ -412,7 +433,7 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
 </section>
 
 <!-- === SLIDE 10: COME INIZIARE === -->
-<section class="slide" data-content-review-hash="a9d5b1701316abaa" data-content-review-date="2026-07-19">
+<section class="slide">
   <div class="center">
 
     <h2 class="h-sec reveal" style="margin-top:20px;">Come <em class="teal">iniziare</em> un'email</h2>
@@ -624,7 +645,7 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
       <div class="card" style="text-align:center;">
         <span class="ic">🖼️</span>
         <h3>Immagini</h3>
-        <p>JPG, PNG, GIF, SVG. Foto, screenshot, loghi. Attenzione alla dimensione del file — le immagini ad alta risoluzione pesano molto.</p>
+        <p>JPG, PNG, GIF. Foto, screenshot, loghi. Attenzione alla dimensione del file — le immagini ad alta risoluzione pesano molto.</p>
       </div>
       <div class="card" style="text-align:center;">
         <span class="ic">📊</span>
@@ -837,6 +858,22 @@ body.editing [contenteditable]{outline:2px dashed var(--teal-2);outline-offset:4
         <h3>Rubrica</h3>
         <p>Salvare i contatti con nome, ruolo e organizzazione. È possibile creare gruppi per inviare la stessa email a più persone con un clic.</p>
       </div>
+    </div>
+  </div>
+  <div class="page-num"></div>
+</section>
+
+<!-- === PROCEDURA DI PULIZIA DELLA POSTA === -->
+<section class="slide">
+  <div class="center">
+    <h2 class="h-sec reveal">Fare pulizia nella <em class="hot">casella</em></h2>
+    <p class="lead reveal d1">Una procedura in cinque passi da ripetere una volta al mese.</p>
+    <div class="stack reveal d2">
+      <div class="agenda-item"><span class="n">01</span><div><b>Cerca i messaggi pesanti</b><br><span style="font-size:23px;color:var(--ink-faint);">In Gmail scrivi <code>larger:10M</code> nella ricerca; in Outlook ordina per dimensione. Salva gli allegati utili nel cloud, poi elimina i messaggi.</span></div></div>
+      <div class="agenda-item"><span class="n">02</span><div><b>Annulla le iscrizioni inutili</b><br><span style="font-size:23px;color:var(--ink-faint);">Apri una newsletter che non leggi e usa <b>Annulla iscrizione</b>, solo se il mittente è affidabile.</span></div></div>
+      <div class="agenda-item"><span class="n">03</span><div><b>Elimina in blocco per mittente</b><br><span style="font-size:23px;color:var(--ink-faint);">Cerca il mittente (<code>from:</code> in Gmail), seleziona tutti i risultati ed elimina.</span></div></div>
+      <div class="agenda-item"><span class="n">04</span><div><b>Archivia ciò che serve</b><br><span style="font-size:23px;color:var(--ink-faint);">Sposta i messaggi da conservare nelle cartelle o etichette giuste; nella Posta in arrivo resta solo ciò che è da fare.</span></div></div>
+      <div class="agenda-item"><span class="n">05</span><div><b>Svuota cestino e spam</b><br><span style="font-size:23px;color:var(--ink-faint);">Prima controlla lo spam per i messaggi finiti lì per errore, poi svuota entrambe le cartelle.</span></div></div>
     </div>
   </div>
   <div class="page-num"></div>

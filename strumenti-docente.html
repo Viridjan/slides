@@ -33,6 +33,16 @@ h1{color:var(--paper);font-size:32px;margin:0 0 6px;}
 .reset-btn:hover,.io-btn:hover{opacity:.88;}
 .file-note{text-align:center;color:#cdbfa8;font-size:13px;margin-top:14px;font-family:monospace;}
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:monospace;}
+.diary label{display:inline-flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-faint);margin:0 10px 10px 0;}
+.diary input,.diary select,.diary textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);}
+.diary textarea{width:100%;min-height:60px;}
+.diary .full{display:flex;width:100%;}
+.diary button{border:none;background:var(--teal);color:var(--paper);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;margin-top:8px;}
+.diary-row{display:flex;gap:10px;align-items:baseline;padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px;}
+.diary-row .when{font-family:monospace;font-size:12px;color:var(--ink-faint);min-width:190px;}
+.diary-row .what{flex:1;}
+.diary-row button{background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;}
+.diary-total{font-family:monospace;font-size:13px;color:var(--teal);margin:10px 0 0;}
 </style>
 </head>
 <body>
@@ -43,9 +53,21 @@ h1{color:var(--paper);font-size:32px;margin:0 0 6px;}
   <h1>Strumenti docente</h1>
   <p class="sub">Registro interno — segna, per ciascuna classe, se il deck è stato trattato a lezione. Non collegato dall'indice pubblico.</p>
   <p class="progress-line" id="progressLine"></p>
+  <div class="section diary" id="diary">
+    <h2>Diario delle lezioni e ore</h2>
+    <label>Classe<select id="dClass"></select></label>
+    <label>Data<input type="date" id="dDate"></label>
+    <label>Inizio<input type="time" id="dStart"></label>
+    <label>Fine<input type="time" id="dEnd"></label>
+    <label class="full">Cosa è stato fatto<textarea id="dNote" placeholder="Deck, slide, test usati, osservazioni sulla classe…"></textarea></label>
+    <button type="button" id="dAdd">Registra lezione</button>
+    <p class="diary-total" id="dTotal"></p>
+    <div id="dList"></div>
+  </div>
   <div id="sections"></div>
   <div class="actions">
     <button class="io-btn" id="exportBtn">Esporta registro (.json)</button>
+    <button class="io-btn" id="csvBtn">Esporta diario e ore (.csv)</button>
     <button class="io-btn" id="importBtn">Importa registro (.json)</button>
     <button class="reset-btn" id="resetBtn">Reset registro</button>
   </div>
@@ -145,6 +167,77 @@ h1{color:var(--paper);font-size:32px;margin:0 0 6px;}
 
   updateProgress();
 
+  // Diario: lezioni per classe con orario; le ore si calcolano da inizio e fine.
+  var diary = Array.isArray(state.__diario) ? state.__diario : (state.__diario = []);
+  function minutes(e){
+    var a = e.start.split(':'), b = e.end.split(':');
+    var m = (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]);
+    return m > 0 ? m : 0;
+  }
+  function fmt(m){ return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; }
+  var dClass = document.getElementById('dClass');
+  dClass.innerHTML = CLASSES.map(function(c){ return '<option>' + c + '</option>'; }).join('');
+  var now = new Date();
+  document.getElementById('dDate').value = now.toISOString().slice(0, 10);
+  document.getElementById('dEnd').value = now.toTimeString().slice(0, 5);
+  function renderDiary(){
+    var list = document.getElementById('dList');
+    list.innerHTML = '';
+    var total = 0;
+    diary.slice().sort(function(a, b){ return (b.date + b.start).localeCompare(a.date + a.start); }).forEach(function(e){
+      total += minutes(e);
+      var row = document.createElement('div');
+      row.className = 'diary-row';
+      var when = document.createElement('span');
+      when.className = 'when';
+      when.textContent = e.date + ' ' + e.start + '–' + e.end + ' · ' + e.cls;
+      var what = document.createElement('span');
+      what.className = 'what';
+      what.textContent = e.note + ' (' + fmt(minutes(e)) + ')';
+      var del = document.createElement('button');
+      del.textContent = '✕';
+      del.title = 'Elimina voce';
+      del.addEventListener('click', function(){
+        if (!confirm('Eliminare questa voce del diario?')) return;
+        diary.splice(diary.indexOf(e), 1);
+        save(); renderDiary();
+      });
+      row.append(when, what, del);
+      list.appendChild(row);
+    });
+    document.getElementById('dTotal').textContent = diary.length + ' lezioni registrate · totale ' + fmt(total);
+  }
+  document.getElementById('dAdd').addEventListener('click', function(){
+    var e = {
+      id: Date.now().toString(36),
+      cls: dClass.value,
+      date: document.getElementById('dDate').value,
+      start: document.getElementById('dStart').value,
+      end: document.getElementById('dEnd').value,
+      note: document.getElementById('dNote').value.trim(),
+      recorded: new Date().toISOString()
+    };
+    if (!e.date || !e.start || !e.end || !e.note) { alert('Compila data, inizio, fine e cosa è stato fatto.'); return; }
+    if (!minutes(e)) { alert("L'orario di fine deve essere dopo l'inizio."); return; }
+    diary.push(e);
+    save();
+    document.getElementById('dNote').value = '';
+    renderDiary();
+  });
+  renderDiary();
+
+  document.getElementById('csvBtn').addEventListener('click', function(){
+    var q = function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; };
+    var lines = [['data', 'inizio', 'fine', 'minuti', 'classe', 'attivita', 'registrato_il'].join(';')];
+    diary.forEach(function(e){ lines.push([e.date, e.start, e.end, minutes(e), e.cls, e.note, e.recorded].map(q).join(';')); });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], {type: 'text/csv'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'diario-ore-docente-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
   document.getElementById('resetBtn').addEventListener('click', function(){
     if (!confirm('Azzerare tutto il registro? L\'operazione non è reversibile.')) return;
     state = {};
@@ -179,7 +272,14 @@ h1{color:var(--paper);font-size:32px;margin:0 0 6px;}
         return;
       }
       if (!confirm('Importare questo file? Le spunte del file si aggiungono a quelle già presenti (in caso di conflitto vince il file importato).')) return;
-      if (parsed && typeof parsed === 'object') Object.assign(state, parsed);
+      if (parsed && typeof parsed === 'object') {
+        var incoming = Array.isArray(parsed.__diario) ? parsed.__diario : [];
+        delete parsed.__diario;
+        Object.assign(state, parsed);
+        var ids = diary.map(function(e){ return e.id; });
+        incoming.forEach(function(e){ if (ids.indexOf(e.id) < 0) diary.push(e); });
+        state.__diario = diary;
+      }
       save();
       location.reload();
     };

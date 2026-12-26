@@ -45,9 +45,9 @@ sono quindi slide-da-fare, non slide-totali.
 - [ ] Hardware e Software: 96 slide da verificare (hs04#8 già fatta: fix duplicato con hs03);
 - [ ] Sicurezza Digitale: 84 slide da verificare;
 - [ ] Intelligenza Artificiale: 72 slide da verificare;
-- [x] Project Management: completata;
-- [x] Contenuti digitali: completata (comprende il nuovo CD01.04);
-- [x] Modellazione e Stampa 3D: completata.
+- [ ] Project Management, Contenuti digitali, Modellazione e Stampa 3D: da
+  rivalidare (25 dicembre 2026: tutti i tag `data-content-review-*` rimossi su
+  richiesta del proprietario, la validazione riparte da zero e la fa lui).
 
 Per ogni slide controllare correttezza, chiarezza, collocazione nel percorso e
 duplicazioni reali. Le righe con `rimandare al blocco principale` o `usare il
@@ -242,3 +242,35 @@ aggiunti o gia presenti.
   parcheggiato in CD02 in attesa di una sezione ad hoc per i contenuti
   multimediali (registrazione audio, montaggio, mixaggio, normalizzazione,
   loudness). Quando la sezione esiste, spostarci il deck e rinumerarlo.
+
+
+## Ristrutturazione: un deck per capitolo (piano, 25 dicembre 2026)
+
+Richiesta del proprietario: deck snelli, niente pagine giganti né slide che si
+ripetono, un deck per capitolo, validazione personale da zero, un registro di
+cosa si è usato in quale corso. I tag di validazione sono già stati azzerati.
+
+- [ ] Decidere la mappa dei capitoli:
+  - [ ] serie gerarchiche: un capitolo per sottoserie dell'indice (`RW01`, `RW02`,
+    `SU03`, `PR05`…), un deck ciascuno;
+  - [ ] serie piatte (`HS`, `SD`, `SM`, `IA`, `PM`, `MS`, `GD`): un deck per area o
+    lasciare i deck attuali come capitoli;
+- [ ] Script `scripts/merge-chapter.js`:
+  - [ ] concatena le slide dei deck del capitolo; tiene una sola slide di titolo e
+    una sola di chiusura; inserisce una slide divisore (`Section divider`) tra le
+    sezioni;
+  - [ ] unisce il CSS locale dei deck senza duplicati;
+  - [ ] riscrive tutti i link `deck.html#slide-N` verso `capitolo.html#slide-M`;
+  - [ ] lascia al posto dei vecchi file un reindirizzamento a
+    `capitolo.html#slide-M`, così i link già condivisi continuano a funzionare.
+- [ ] Indice: le card restano, il loro `href` apre il capitolo alla slide giusta
+  (`decks/capitolo.html#slide-M`); `data-source` degli esercizi, `agenda-index`,
+  `quality-index`, `search-index`, `completeness-index`, banche quiz rigenerati.
+- [ ] Pilota su un capitolo (proposta: `RW01`, 6 deck), verifica del proprietario,
+  poi gli altri capitoli uno alla volta.
+- [ ] Snellimento: dentro ogni capitolo unito, togliere le slide ripetute usando
+  `inventario-argomenti-slide.csv` (duplicati reali, non i falsi positivi).
+- [ ] Validazione: il proprietario valida capitolo per capitolo; solo dopo
+  `node scripts/manage-slide-review-tags.js tag capitolo.html#slide-N`.
+- [ ] Registro corsi: estendere il diario di `strumenti-docente.html` per scegliere
+  deck, slide e quiz usati in ogni lezione e per ogni corso.
