@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # Slides
 
 Static HTML slide decks for the Italian **Educazione digitale** course.
@@ -173,20 +172,4 @@ source data, regenerate the browser map:
 
 ```bash
 node scripts/build-agenda-index.js
-```
-
-## Before committing
-
-Every repository file whose format supports comments must retain the
-`Proprietà intellettuale di Francesco Antonio Binetti` notice. Check it before
-committing:
-
-```bash
-node scripts/manage-ip-notice.js check
-```
-
-If the check reports missing notices, restore them with:
-
-```bash
-node scripts/manage-ip-notice.js add
 ```

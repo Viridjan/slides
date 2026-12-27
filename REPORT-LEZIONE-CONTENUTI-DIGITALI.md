@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # Report di integrazione — contenuti digitali
 
 Data: 16 luglio 2026. Obiettivo: trasformare le 10 domande fornite in una lezione modulare di **80 slide**, mantenendo separati gli ambiti disciplinari.

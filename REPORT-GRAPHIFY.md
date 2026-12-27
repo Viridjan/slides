@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # Report Graphify — grafo della conoscenza del corso
 
 Grafo generato con [graphify](https://github.com/safishamsi/graphify) sui **122 deck

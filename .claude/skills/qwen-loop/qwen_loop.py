@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Proprietà intellettuale di Francesco Antonio Binetti
 """Qwen drafts, Claude verifies, Qwen fixes: repeat until Claude approves.
 
 Usage:

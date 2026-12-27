@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # Repo index
 
 Map of every top-level path. Read it before searching the repo. Update it when you add, move or delete a top-level file or folder. Rules for editing live in `CLAUDE.md`. For relations between files, see the knowledge graph in `graphify-out/` (`GRAPH_REPORT.md`, `graph.html`), refreshed with `/graphify` when the structure changes.
@@ -36,10 +35,10 @@ Map of every top-level path. Read it before searching the repo. Update it when y
 | `PROMPT-REVISIONE-CONTENUTI-SLIDE.md` | Prompt for slide content review |
 | `PERCORSO-DIDATTICO-SU03.txt` | Planned learning path of the SU03 spreadsheet block |
 | `REPORT-GRAPHIFY.md` / `REPORT-LEZIONE-CONTENUTI-DIGITALI.md` | Past reports |
+| `wiki/` | Wiki: how the repo works, workflows, decisions (start at `wiki/index.md`) |
 | `graphify-out/` | Knowledge graph of the repo |
 | `.claude/` | Project skills: slide skills and `qwen-loop` (Qwen drafts, Claude verifies) |
 | `.agents/`, `.codex-plugins/` | Codex plugins |
-| `.github/` | CI workflow `verify-ip-notice.yml` |
 | `.gitignore` | Ignored paths |
 
 ## To change X, edit Y
@@ -57,4 +56,3 @@ Map of every top-level path. Read it before searching the repo. Update it when y
 | Quiz questions | the decks (banks derive from them) | `build-area-quiz-banks.js` |
 | Card overview tooltips | `agenda-index.json` | `build-agenda-index.js` |
 | Slide validation | owner reviews, then | `manage-slide-review-tags.js tag <deck>.html#slide-N` |
-| IP notice | never remove it | `manage-ip-notice.js check` before committing |

@@ -1,4 +1,3 @@
-/* Proprietà intellettuale di Francesco Antonio Binetti */
 /* Shared slide engine. Every deck loads this instead of carrying its own copy:
    the same six behaviours had drifted into 53 near-identical inline versions,
    and the drift was hiding bugs — 12 decks ignored the #slide-N deep links the

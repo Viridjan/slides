@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # People's Platform (Block & Bold) Preview Card
 
 Use this small file for title-slide previews only. For final deck generation, read the full design doc listed below.

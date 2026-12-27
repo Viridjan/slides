@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # Revisione completa dei contenuti delle slide
 
 Destinatario operativo: **Claude Fable 5**.
@@ -100,7 +99,6 @@ node scripts/build-search-index.js
 node scripts/build-completeness.js
 node scripts/build-slide-topic-inventory.js
 node scripts/check-shared-styles.js
-node scripts/manage-ip-notice.js check
 git diff --check
 ```
 

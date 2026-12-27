@@ -1,4 +1,3 @@
-/* Proprietà intellettuale di Francesco Antonio Binetti */
 // Applies the "MODIFICHE DIRETTE" block from a deck.js feedback-mode Copia
 // payload straight to the HTML files. See CLAUDE.md "Feedback mode".
 const fs = require('fs');

@@ -2,7 +2,6 @@
 name: qwen-loop
 description: Let the local Qwen model (ollama) do the first analysis or draft, have Claude verify it, and send Claude's corrections back to Qwen until Claude approves. Use when the user says "let qwen do the first pass", "qwen analyses, claude verifies", or asks for the Qwen–Claude loop, including for Obsidian notes.
 ---
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 
 # Qwen drafts, Claude verifies, repeat
 

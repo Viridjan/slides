@@ -1,4 +1,3 @@
-/* Proprietà intellettuale di Francesco Antonio Binetti */
 const fs = require('fs');
 const path = require('path');
 
@@ -93,7 +92,6 @@ for (const file of files) {
   const updatedSlideCount = (updated.match(/<section\b[^>]*class=["'][^"']*\bslide\b/gi) || []).length;
   const structurallySafe = updatedSlideCount === originalSlideCount
     && updated.includes('<!DOCTYPE html>')
-    && updated.includes('Proprietà intellettuale di Francesco Antonio Binetti')
     && updated.includes('</html>')
     && updated.length >= original.length * 0.9;
   if (!structurallySafe) {

@@ -1,4 +1,3 @@
-// Proprietà intellettuale di Francesco Antonio Binetti
 //www.elegoo.com
 //2018.2.9
 

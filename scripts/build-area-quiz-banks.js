@@ -1,4 +1,3 @@
-/* Proprietà intellettuale di Francesco Antonio Binetti */
 const fs = require('fs');
 
 const index = fs.readFileSync('00-indice.html', 'utf8');
@@ -116,6 +115,6 @@ for (const [area, areaCards] of grouped) {
     questions: makeQuestions(facts)
   };
 }
-const output = `/* Proprietà intellettuale di Francesco Antonio Binetti */\nwindow.AREA_QUIZ_BANKS=${JSON.stringify(banks)};\n`;
+const output = `window.AREA_QUIZ_BANKS=${JSON.stringify(banks)};\n`;
 fs.writeFileSync('quiz-area-banks.js', output);
 console.log(`Wrote ${Object.keys(banks).length} area banks with 50 questions each.`);

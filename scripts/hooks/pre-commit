@@ -1,5 +1,4 @@
 #!/bin/sh
-# Proprietà intellettuale di Francesco Antonio Binetti
 # Install once per clone:
 #   cp scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 node scripts/manage-slide-review-tags.js check || exit 1

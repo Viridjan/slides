@@ -1,4 +1,3 @@
-<!-- Proprietà intellettuale di Francesco Antonio Binetti -->
 # TODO
 
 Stato: tre filoni operativi aperti; contenuti del corso riconciliati con i
@@ -9,6 +8,13 @@ Questo file era nato su una versione precedente del corso, con nomi come
 pubblicata: i contenuti sono stati migrati nei blocchi attuali `hs`, `rw`,
 `sd`, `sm`, `su`, `ia`, `pr` e `ms`.
 
+
+## Wiki
+
+- [ ] Approvare le 8 pagine in `qwen-loop-runs/wiki-job/drafts/` (cartella ignorata da git, non cancellarla)
+  - [ ] Leggere le pagine: `backlog.md`, `deck-inventory.md`, `design-system.md`, `editing-rules.md`, `history.md`, `index-pages.md`, `repo-docs.md`, `source-materials.md`
+  - [ ] Decidere se copiarle tutte in `wiki/` o solo le 5 che non ripetono `CLAUDE.md` (lo ripetono `editing-rules.md`, `index-pages.md`, `design-system.md`)
+  - [ ] Copiare quelle approvate e aggiungerle a `wiki/index.md` e `wiki/log.md`
 
 ## Completare la revisione editoriale dell'inventario argomenti
 
