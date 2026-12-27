@@ -9,17 +9,56 @@ Usage:
 Every round is saved in --log-dir (default: ./qwen-loop-runs/<timestamp>/).
 Exit code 0 = approved, 1 = still rejected after --max-rounds.
 """
-import argparse, json, os, subprocess, sys, time, urllib.request
+import argparse, json, os, re, subprocess, sys, time, urllib.request
 
 OLLAMA = os.environ.get('OLLAMA_HOST', 'http://localhost:11434')
 
 
-def ask_qwen(model, prompt):
-    body = json.dumps({'model': model, 'prompt': prompt, 'stream': False,
-                       'think': False, 'options': {'num_ctx': 32768}}).encode()
+def degenerate_at(text):
+    """Index where the end of text turns into gibberish, or None. Meant to run while the text streams in."""
+    words = list(re.finditer(r'\S+', text[-2000:]))[-80:]
+    if len(words) == 80 and sum(bool(re.search(r'[^\w\s/\'’-]', w.group())) for w in words) <= 2:
+        return text.rfind('\n') + 1  # word salad: 80 words with almost no punctuation or markup
+    tail = text[-200:]
+    if len(tail) == 200 and len(set(tail)) > 8 and text.count(tail) >= 3:
+        first = text.find(tail)
+        return text.find(tail, first + 1)  # same block again and again: keep the first copy
+    return None
+
+
+def generate(model, prompt):
+    # Penalties off: qwen3.5 ships presence_penalty 1.5, which pushes long pages away from the
+    # words they must copy, into endless lists of synonyms. degenerate_at() catches what still loops.
+    opts = {'num_ctx': 32768, 'num_predict': 12000,  # long wiki pages hit ollama's default output cap
+            'temperature': 0.3, 'repeat_penalty': 1.0, 'presence_penalty': 0.0}
+    if os.environ.get('QWEN_THREADS'):  # fewer CPU threads keep the PC usable while Qwen runs
+        opts['num_thread'] = int(os.environ['QWEN_THREADS'])
+    body = json.dumps({'model': model, 'prompt': prompt, 'stream': True,
+                       'think': False, 'options': opts}).encode()
     req = urllib.request.Request(f'{OLLAMA}/api/generate', body, {'Content-Type': 'application/json'})
+    text = ''
     with urllib.request.urlopen(req, timeout=1800) as r:
-        return json.load(r)['response'].strip()
+        for n, line in enumerate(r, 1):
+            chunk = json.loads(line)
+            if 'error' in chunk:
+                sys.exit(f'ollama: {chunk["error"]}')
+            text += chunk.get('response', '')
+            if n % 20 == 0 or chunk.get('done'):
+                cut = degenerate_at(text)
+                if cut is not None:  # leaving the with block closes the connection, which stops ollama
+                    return text[:cut].strip(), True
+    return text.strip(), False
+
+
+def ask_qwen(model, prompt, tries=3):
+    best = ''
+    for i in range(1, tries + 1):
+        text, looped = generate(model, prompt)
+        if not looped:
+            return text
+        print(f'Qwen in loop (tentativo {i}/{tries}), testo ripetuto scartato', file=sys.stderr)
+        best = max(best, text, key=len)
+    return best  # clean but incomplete: the reviewer lists what is missing
 
 
 def ask_claude(prompt):
@@ -93,6 +132,13 @@ if __name__ == '__main__':
         assert parse_verdict('\nDA CORREGGERE\n1. x') == (False, '1. x')
         assert parse_verdict('Ok, sembra buono') == (False, '')
         assert parse_verdict('') == (False, '')
+        good = '# Titolo\n\nUna regola, con `codice`.\n'
+        salad = ' '.join(f'parola{i}' for i in range(100))
+        assert degenerate_at(good) is None
+        assert degenerate_at(good + salad) == len(good)
+        block = ''.join(f'- voce {i}: valore\n' for i in range(20))
+        assert degenerate_at(good + block) is None
+        assert good + block[:5] in (good + block * 4)[:degenerate_at(good + block * 4)]
         print('self-test ok')
         sys.exit(0)
     sys.exit(main())
